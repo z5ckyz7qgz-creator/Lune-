@@ -6,10 +6,10 @@
     <title>Lune | کۆزماتیک و جوانکاری کوالیتی بەریتانی</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Vazirmatn (Kurdish) & Playfair Display (Lune Logo) -->
+    <!-- Google Fonts: Vazirmatn, Cairo, Noto Naskh Arabic (Kurdish Bold) & Playfair Display -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Noto+Naskh+Arabic:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -18,23 +18,25 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Vazirmatn', 'sans-serif'],
+                        sans: ['Vazirmatn', 'Cairo', 'Noto Naskh Arabic', 'sans-serif'],
+                        display: ['Cairo', 'Vazirmatn', 'sans-serif'],
                         serif: ['Playfair Display', 'serif'],
                     },
                     colors: {
                         blush: {
-                            50: '#FDF2F8',
-                            100: '#FCE7F3',
-                            200: '#FBCFE8',
-                            300: '#F9A8D4',
+                            50: '#FFF5F8',
+                            100: '#FCE4EC',
+                            200: '#F8BBD0',
+                            300: '#F48FB1',
                         },
                         rose: {
-                            gold: '#F59E0B',
-                            muted: '#E8B4B8',
-                            dusty: '#DB2777',
-                            deep: '#BE185D',
+                            gold: '#B4693E',
+                            bronze: '#8C5332',
+                            muted: '#E3A6B6',
+                            dusty: '#C2185B',
+                            deep: '#880E4F',
                         },
-                        charcoal: '#374151',
+                        charcoal: '#2B1D24',
                     }
                 }
             }
@@ -42,34 +44,35 @@
     </script>
     <style>
         :root {
-            --theme-accent: #F43F5E;
-            --theme-accent-deep: #9F1239;
-            --theme-soft: rgba(251, 113, 133, 0.22);
-            --theme-glow: rgba(244, 63, 94, 0.45);
-            --theme-gold: #FBBF24;
+            --theme-accent: #C2185B;
+            --theme-accent-deep: #880E4F;
+            --theme-soft: rgba(244, 143, 177, 0.26);
+            --theme-glow: rgba(180, 105, 62, 0.42);
+            --theme-bronze: #B4693E;
         }
 
         body {
-            background: radial-gradient(circle at 20% 10%, #1E1B4B 0%, #0F172A 48%, #1F0B1D 100%);
-            color: #F8FAFC;
-            font-family: 'Vazirmatn', sans-serif;
+            background: radial-gradient(circle at 18% 12%, #3A1527 0%, #230C18 46%, #1A0A12 100%);
+            color: #FFF7FA;
+            font-family: 'Vazirmatn', 'Cairo', 'Noto Naskh Arabic', sans-serif;
+            font-weight: 700;
             overflow-x: hidden;
             position: relative;
         }
 
-        /* Bold + Holographic Text Selection */
+        /* Bold + Pink-Bronze Text Selection */
         ::selection {
-            background: linear-gradient(120deg, #F472B6, #FBBF24, #38BDF8);
-            color: #0F172A;
+            background: linear-gradient(120deg, #F48FB1, #D49A6A, #FCE4EC);
+            color: #2B0A18;
             font-weight: 900;
         }
         ::-moz-selection {
-            background: linear-gradient(120deg, #F472B6, #FBBF24, #38BDF8);
-            color: #0F172A;
+            background: linear-gradient(120deg, #F48FB1, #D49A6A, #FCE4EC);
+            color: #2B0A18;
             font-weight: 900;
         }
 
-        /* Interactive 3D Christmas & Holo Canvas */
+        /* Realistic 3D Christmas Tree & Crystal Snow Canvas behind text */
         #holiday-canvas {
             position: fixed;
             inset: 0;
@@ -102,60 +105,61 @@
             }
         }
 
-        /* Touch / Hover Text Magnification & Holiday Glow */
+        /* Bold Touch / Hover Text Magnification & Bronze-Pink Halo */
         h1, h2, h3, h4, p, a, span, button, label {
+            font-weight: 800;
             transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), text-shadow 0.25s ease, color 0.25s ease;
         }
         section h1:hover, section h2:hover, section h3:hover {
             transform: scale(1.03);
-            text-shadow: 0 0 18px var(--theme-glow), 0 0 32px rgba(251, 191, 36, 0.45);
+            text-shadow: 0 0 20px var(--theme-glow), 0 0 34px rgba(244, 143, 177, 0.55);
         }
         section p:hover, article a:hover, button:active {
             transform: scale(1.02);
         }
 
         .glass-header {
-            background: rgba(15, 23, 42, 0.72);
+            background: rgba(36, 12, 24, 0.78);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
-            border-bottom: 1px solid rgba(251, 191, 36, 0.32);
+            border-bottom: 1px solid rgba(212, 154, 106, 0.38);
         }
 
         .lune-card {
-            background: linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(15, 23, 42, 0.78) 100%);
+            background: linear-gradient(160deg, rgba(248, 187, 208, 0.16) 0%, rgba(34, 11, 23, 0.84) 100%);
             backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            box-shadow: 0 16px 38px -14px rgba(0, 0, 0, 0.65), 0 0 24px -8px var(--theme-glow);
+            border: 1px solid rgba(212, 154, 106, 0.32);
+            box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.72), 0 0 26px -8px var(--theme-glow);
             transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
         }
         .lune-card:hover {
             transform: translateY(-6px) scale(1.015);
-            box-shadow: 0 24px 50px -12px var(--theme-glow), 0 0 28px rgba(251, 191, 36, 0.25);
-            border-color: var(--theme-accent);
+            box-shadow: 0 24px 52px -12px var(--theme-glow), 0 0 30px rgba(244, 143, 177, 0.28);
+            border-color: var(--theme-bronze);
         }
         .lune-card.active-product {
-            border: 2px solid var(--theme-gold);
+            border: 2px solid var(--theme-bronze);
             box-shadow: 0 0 0 4px var(--theme-soft), 0 24px 54px -10px var(--theme-glow);
         }
 
         .gradient-btn {
-            background: linear-gradient(135deg, var(--theme-accent) 0%, var(--theme-accent-deep) 55%, #D97706 100%);
-            box-shadow: 0 10px 28px -6px var(--theme-glow);
+            background: linear-gradient(135deg, var(--theme-accent) 0%, var(--theme-accent-deep) 52%, #9C5A34 100%);
+            box-shadow: 0 12px 28px -6px var(--theme-glow);
         }
         .gradient-btn:hover {
-            filter: brightness(1.08);
+            filter: brightness(1.09);
         }
 
         .rose-gold-badge {
-            background: linear-gradient(135deg, #FBBF24 0%, #F43F5E 55%, #38BDF8 100%);
+            background: linear-gradient(135deg, #F48FB1 0%, #C67D53 55%, #E3A6B6 100%);
         }
 
         .hero-bg {
-            background: radial-gradient(circle at 80% 18%, var(--theme-soft) 0%, rgba(15, 23, 42, 0.45) 55%, rgba(15, 23, 42, 0.88) 100%);
+            background: radial-gradient(circle at 80% 18%, var(--theme-soft) 0%, rgba(44, 14, 29, 0.45) 55%, rgba(24, 8, 16, 0.88) 100%);
         }
 
         .holo-shimmer {
-            background: linear-gradient(90deg, #FDE68A, #F472B6, #38BDF8, #C084FC, #FDE68A);
+            background: linear-gradient(90deg, #FFE4EC, #F48FB1, #D49A6A, #F8BBD0, #FFE4EC);
             background-size: 220% auto;
             -webkit-background-clip: text;
             background-clip: text;
@@ -171,17 +175,17 @@
             width: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #0F172A;
+            background: #230C18;
         }
         ::-webkit-scrollbar-thumb {
-            background: linear-gradient(var(--theme-accent), var(--theme-gold));
+            background: linear-gradient(var(--theme-accent), var(--theme-bronze));
             border-radius: 4px;
         }
     </style>
 </head>
-<body class="antialiased">
+<body class="antialiased font-extrabold">
 
-    <!-- 3D Christmas Tree, Holo Orbs & Snow Canvas -->
+    <!-- Realistic 3D Christmas Tree, Bronze-Pink Aura & Crystal Snow Canvas -->
     <canvas id="holiday-canvas" aria-hidden="true"></canvas>
 
     <!-- Sticky Header / Navbar -->
@@ -193,12 +197,12 @@
                         <i data-lucide="sparkles" class="w-5 h-5"></i>
                     </div>
                     <div dir="ltr" class="text-left">
-                        <span class="font-serif text-2xl sm:text-3xl font-bold tracking-wide text-amber-300 block leading-none">Lune</span>
-                        <span class="text-[9px] uppercase tracking-[0.2em] text-pink-200 font-semibold">3D Xmas &amp; Holo</span>
+                        <span class="font-serif text-2xl sm:text-3xl font-bold tracking-wide text-pink-200 block leading-none">Lune</span>
+                        <span class="text-[9px] uppercase tracking-[0.2em] text-amber-300 font-bold">Pink &amp; Bronze Xmas</span>
                     </div>
                 </a>
 
-                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-100">
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-extrabold text-pink-50">
                     <a href="#home" class="hover:text-amber-300 transition-colors">سەرەکی</a>
                     <a href="#products" class="hover:text-amber-300 transition-colors">بەرهەمەکان</a>
                     <a href="#skin-test" class="hover:text-amber-300 transition-colors">تێستی پێست</a>
@@ -208,24 +212,24 @@
                 </nav>
 
                 <div class="flex items-center gap-3">
-                    <button id="cart-toggle-btn" onclick="toggleCart()" class="relative p-2.5 rounded-full bg-white/15 hover:bg-white/25 text-amber-300 transition-colors" aria-label="سەبەتەی کڕین">
+                    <button id="cart-toggle-btn" onclick="toggleCart()" class="relative p-2.5 rounded-full bg-pink-200/15 hover:bg-pink-200/25 text-amber-300 transition-colors" aria-label="سەبەتەی کڕین">
                         <i data-lucide="shopping-bag" class="w-5 h-5"></i>
-                        <span id="cart-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full gradient-btn text-white text-[11px] font-bold flex items-center justify-center shadow-sm">0</span>
+                        <span id="cart-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full gradient-btn text-white text-[11px] font-black flex items-center justify-center shadow-sm">0</span>
                     </button>
-                    <button id="mobile-menu-btn" class="lg:hidden p-2.5 rounded-full bg-white/15 text-white hover:text-amber-300 transition-colors" aria-label="مێنۆ">
+                    <button id="mobile-menu-btn" class="lg:hidden p-2.5 rounded-full bg-pink-200/15 text-pink-100 hover:text-amber-300 transition-colors" aria-label="مێنۆ">
                         <i data-lucide="menu" class="w-5 h-5"></i>
                     </button>
                 </div>
             </div>
         </div>
 
-        <div id="mobile-menu" class="hidden lg:hidden bg-slate-900/95 border-t border-amber-400/25 px-4 py-4 space-y-2 shadow-2xl">
-            <a href="#home" class="block px-4 py-2.5 rounded-xl hover:bg-white/10 hover:text-amber-300 font-medium">سەرەکی</a>
-            <a href="#products" class="block px-4 py-2.5 rounded-xl hover:bg-white/10 hover:text-amber-300 font-medium">بەرهەمەکان</a>
-            <a href="#skin-test" class="block px-4 py-2.5 rounded-xl hover:bg-white/10 hover:text-amber-300 font-medium">تێستی پێست</a>
-            <a href="#tutorials" class="block px-4 py-2.5 rounded-xl hover:bg-white/10 hover:text-amber-300 font-medium">فێرکارییەکان</a>
-            <a href="#discounts" class="block px-4 py-2.5 rounded-xl hover:bg-white/10 hover:text-amber-300 font-medium">داشکاندنەکان</a>
-            <a href="#contact" class="block px-4 py-2.5 rounded-xl hover:bg-white/10 hover:text-amber-300 font-medium">پەیوەندی</a>
+        <div id="mobile-menu" class="hidden lg:hidden bg-[#240C18]/95 border-t border-amber-500/30 px-4 py-4 space-y-2 shadow-2xl">
+            <a href="#home" class="block px-4 py-2.5 rounded-xl hover:bg-pink-200/10 hover:text-amber-300 font-extrabold">سەرەکی</a>
+            <a href="#products" class="block px-4 py-2.5 rounded-xl hover:bg-pink-200/10 hover:text-amber-300 font-extrabold">بەرهەمەکان</a>
+            <a href="#skin-test" class="block px-4 py-2.5 rounded-xl hover:bg-pink-200/10 hover:text-amber-300 font-extrabold">تێستی پێست</a>
+            <a href="#tutorials" class="block px-4 py-2.5 rounded-xl hover:bg-pink-200/10 hover:text-amber-300 font-extrabold">فێرکارییەکان</a>
+            <a href="#discounts" class="block px-4 py-2.5 rounded-xl hover:bg-pink-200/10 hover:text-amber-300 font-extrabold">داشکاندنەکان</a>
+            <a href="#contact" class="block px-4 py-2.5 rounded-xl hover:bg-pink-200/10 hover:text-amber-300 font-extrabold">پەیوەندی</a>
         </div>
     </header>
 
@@ -234,27 +238,27 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid lg:grid-cols-12 gap-10 items-center">
                 <div class="lg:col-span-7 text-center lg:text-right">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-amber-300/50 text-amber-200 text-xs sm:text-sm font-bold shadow-md mb-6 backdrop-blur-md">
-                        <i data-lucide="tree-pine" class="w-4 h-4 text-emerald-300"></i>
-                        <span>🎄 کۆلێکشنی سەری ساڵ و کریسمس • <span dir="ltr" class="font-serif font-bold text-white">Lune</span></span>
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-200/15 border border-amber-400/50 text-amber-200 text-xs sm:text-sm font-black shadow-md mb-6 backdrop-blur-md">
+                        <i data-lucide="tree-pine" class="w-4 h-4 text-pink-300"></i>
+                        <span>🎄 کۆلێکشنی کریسمسی پەمەیی و برۆنزی • <span dir="ltr" class="font-serif font-bold text-white">Lune</span></span>
                     </div>
 
                     <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight mb-6">
-                        جوانییەکی <span class="holo-shimmer">هۆلۆگرامی و کریسمسی</span> بۆ شەوانی سەری ساڵ
+                        درەوشانەوەیەکی <span class="holo-shimmer">زانستی و پڕ هەست</span> بۆ شەوانی سەری ساڵ
                     </h1>
 
-                    <p class="text-base sm:text-lg text-slate-200 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
-                        لەگەڵ بڕاندی <span dir="ltr" class="font-serif font-bold text-amber-300">Lune</span>، بەرهەمە ئەسڵییەکانی مکیاج، چاودێری پێست، شامپۆ و ئامێرەکانی جوانکاری بە ستایلی جیهانی کریسمس و کوالیتی بەریتانی تاقی بکەرەوە.
+                    <p class="text-base sm:text-lg text-pink-50/95 font-bold leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+                        لەگەڵ بڕاندی <span dir="ltr" class="font-serif font-bold text-amber-300">Lune</span>، هەر دڵۆپەیەک لە فۆرمولا بەریتانییەکانمان بە هاوسەنگیی نێوان زانستی پێست و ناسکیی ئافرەت داڕێژراوە؛ بۆ ئەوەی لە یەکەم بەکارهێنانەوە متمانە و جوانییەکی بێهاوتا بە خۆت ببەخشیت.
                     </p>
 
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                        <a href="#products" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 gradient-btn text-white font-bold px-8 py-4 rounded-full hover:-translate-y-0.5 transition-all">
+                        <a href="#products" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 gradient-btn text-white font-black px-8 py-4 rounded-full hover:-translate-y-0.5 transition-all">
                             <i data-lucide="shopping-bag" class="w-5 h-5"></i>
-                            <span>کڕینی ئێستا</span>
+                            <span>کڕینی ئێستا — هەدیەی خۆت هەڵبژێرە</span>
                         </a>
-                        <a href="#skin-test" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 text-amber-200 font-bold px-8 py-4 rounded-full border border-amber-300/40 backdrop-blur-md transition-all">
+                        <a href="#skin-test" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-pink-200/15 hover:bg-pink-200/25 text-amber-200 font-black px-8 py-4 rounded-full border border-amber-400/45 backdrop-blur-md transition-all">
                             <i data-lucide="sparkles" class="w-5 h-5 text-amber-300"></i>
-                            <span>تێستی پێست بکە</span>
+                            <span>شیکاری زیرەکی پێست بکە</span>
                         </a>
                     </div>
                 </div>
@@ -262,26 +266,26 @@
                 <div class="lg:col-span-5">
                     <div class="relative mx-auto max-w-sm">
                         <div class="lune-card rounded-[2.5rem] p-5 sm:p-6 text-center relative overflow-hidden">
-                            <div class="w-full aspect-square mx-auto mb-5 rounded-[2rem] overflow-hidden border-2 border-amber-300/70 shadow-2xl bg-slate-900">
+                            <div class="w-full aspect-square mx-auto mb-5 rounded-[2rem] overflow-hidden border-2 border-amber-400/70 shadow-2xl bg-[#2A0F1D]">
                                 <img
                                     src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80"
                                     alt="Lune Holiday Beauty Collection"
                                     class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                                    onerror="this.onerror=null; this.src='https://placehold.co/800x800/1E1B4B/FDE68A?text=Lune+Xmas';"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/800x800/3A1527/F8BBD0?text=Lune+Xmas';"
                                 />
                             </div>
                             <span dir="ltr" class="font-serif text-3xl font-bold text-amber-300 block mb-1">Lune Holiday</span>
-                            <p class="text-sm text-slate-200 mb-4">پاکێجی درەوشاوەی سەری ساڵ</p>
+                            <p class="text-sm text-pink-100 font-bold mb-4">پاکێجی پەمەیی و برۆنزی سەری ساڵ</p>
                             <div class="flex items-center justify-center gap-1 text-amber-400 mb-4">
                                 <i data-lucide="star" class="w-4 h-4 fill-current"></i>
                                 <i data-lucide="star" class="w-4 h-4 fill-current"></i>
                                 <i data-lucide="star" class="w-4 h-4 fill-current"></i>
                                 <i data-lucide="star" class="w-4 h-4 fill-current"></i>
                                 <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                                <span class="text-xs text-slate-300 mr-1">(٤.٩)</span>
+                                <span class="text-xs text-pink-200 font-black mr-1">(٤.٩)</span>
                             </div>
-                            <div class="inline-block px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold">
-                                🎄 ئۆفەری تایبەتی کریسمس
+                            <div class="inline-block px-4 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/45 text-amber-200 text-xs font-black">
+                                🎄 هەڵبژاردەی یەکەمی کڕیارانی کوردستان
                             </div>
                         </div>
                     </div>
@@ -291,47 +295,47 @@
     </section>
 
     <!-- Special Discounts & Flash Sale Banner -->
-    <section id="discounts" class="relative z-10 py-12 bg-gradient-to-l from-rose-900/90 via-purple-900/90 to-cyan-900/90 border-y border-amber-300/35 text-white overflow-hidden backdrop-blur-md">
+    <section id="discounts" class="relative z-10 py-12 bg-gradient-to-l from-[#6A1038]/95 via-[#8B264E]/95 to-[#6E3B20]/95 border-y border-amber-400/40 text-white overflow-hidden backdrop-blur-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
-                <div class="hidden xl:block w-36 h-36 rounded-3xl overflow-hidden border-2 border-amber-300/60 shadow-xl shrink-0">
+                <div class="hidden xl:block w-36 h-36 rounded-3xl overflow-hidden border-2 border-amber-400/65 shadow-xl shrink-0">
                     <img
                         src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=600&q=80"
                         alt="Lune Special Discount"
                         class="w-full h-full object-cover"
-                        onerror="this.onerror=null; this.src='https://placehold.co/600x600/9F1239/FFFFFF?text=Lune+Sale';"
+                        onerror="this.onerror=null; this.src='https://placehold.co/600x600/880E4F/FFFFFF?text=Lune+Sale';"
                     />
                 </div>
 
                 <div class="text-center lg:text-right">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-amber-300/40 text-amber-200 text-xs font-bold mb-3">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-amber-300/45 text-amber-200 text-xs font-black mb-3">
                         <i data-lucide="gift" class="w-4 h-4"></i>
-                        <span>ئۆفەری سەری ساڵ • داشکاندن تا ٤٠٪</span>
+                        <span>ئۆفەری کاتی کریسمس • داشکاندن تا ٤٠٪</span>
                     </span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">پاکێجە هۆلۆگرامییەکانی <span dir="ltr" class="font-serif text-amber-300">Lune</span></h2>
-                    <p class="text-pink-100 text-sm sm:text-base">کلیک لە هەر بەرهەمێک بکە تا ڕەنگی وێبسایتەکە و ڕووناکی 3D بگۆڕێت و بەفر ببارێت!</p>
+                    <h2 class="text-2xl sm:text-3xl font-black mb-2">پاکێجە برۆنزی و پەمەییەکانی <span dir="ltr" class="font-serif text-amber-300">Lune</span></h2>
+                    <p class="text-pink-100 font-bold text-sm sm:text-base">کلیک لە هەر بەرهەمێک بکە تا تۆنی پەمەیی و برۆنزی وێبسایتەکە بگۆڕێت و کریستاڵی بەفر ببارێت.</p>
                 </div>
 
                 <div class="flex items-center gap-3 sm:gap-4" dir="ltr">
-                    <div class="bg-black/35 border border-amber-300/35 backdrop-blur-md rounded-2xl px-4 py-3 text-center min-w-[70px]">
-                        <span id="timer-days" class="block text-2xl sm:text-3xl font-extrabold text-amber-300">08</span>
-                        <span class="text-[11px] text-slate-200">ڕۆژ</span>
+                    <div class="bg-black/35 border border-amber-400/40 backdrop-blur-md rounded-2xl px-4 py-3 text-center min-w-[70px]">
+                        <span id="timer-days" class="block text-2xl sm:text-3xl font-black text-amber-300">08</span>
+                        <span class="text-[11px] text-pink-100 font-bold">ڕۆژ</span>
                     </div>
-                    <div class="bg-black/35 border border-amber-300/35 backdrop-blur-md rounded-2xl px-4 py-3 text-center min-w-[70px]">
-                        <span id="timer-hours" class="block text-2xl sm:text-3xl font-extrabold text-amber-300">16</span>
-                        <span class="text-[11px] text-slate-200">کاتژمێر</span>
+                    <div class="bg-black/35 border border-amber-400/40 backdrop-blur-md rounded-2xl px-4 py-3 text-center min-w-[70px]">
+                        <span id="timer-hours" class="block text-2xl sm:text-3xl font-black text-amber-300">16</span>
+                        <span class="text-[11px] text-pink-100 font-bold">کاتژمێر</span>
                     </div>
-                    <div class="bg-black/35 border border-amber-300/35 backdrop-blur-md rounded-2xl px-4 py-3 text-center min-w-[70px]">
-                        <span id="timer-mins" class="block text-2xl sm:text-3xl font-extrabold text-amber-300">13</span>
-                        <span class="text-[11px] text-slate-200">خولەک</span>
+                    <div class="bg-black/35 border border-amber-400/40 backdrop-blur-md rounded-2xl px-4 py-3 text-center min-w-[70px]">
+                        <span id="timer-mins" class="block text-2xl sm:text-3xl font-black text-amber-300">13</span>
+                        <span class="text-[11px] text-pink-100 font-bold">خولەک</span>
                     </div>
-                    <div class="bg-black/35 border border-amber-300/35 backdrop-blur-md rounded-2xl px-4 py-3 text-center min-w-[70px]">
-                        <span id="timer-secs" class="block text-2xl sm:text-3xl font-extrabold text-amber-300">45</span>
-                        <span class="text-[11px] text-slate-200">چرکە</span>
+                    <div class="bg-black/35 border border-amber-400/40 backdrop-blur-md rounded-2xl px-4 py-3 text-center min-w-[70px]">
+                        <span id="timer-secs" class="block text-2xl sm:text-3xl font-black text-amber-300">45</span>
+                        <span class="text-[11px] text-pink-100 font-bold">چرکە</span>
                     </div>
                 </div>
 
-                <a href="#products" class="px-7 py-3.5 rounded-full bg-amber-300 text-slate-950 font-extrabold hover:bg-amber-200 transition-colors shadow-lg shrink-0">
+                <a href="#products" class="px-7 py-3.5 rounded-full bg-amber-300 text-[#2B0A18] font-black hover:bg-amber-200 transition-colors shadow-lg shrink-0">
                     سەیری داشکاندنەکان بکە
                 </a>
             </div>
@@ -342,17 +346,17 @@
     <section id="products" class="relative z-10 py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="text-amber-300 font-semibold text-sm block mb-2">کۆلێکشنی کارلێکەر</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">بەرهەمەکانی <span dir="ltr" class="font-serif holo-shimmer">Lune</span></h2>
-                <p class="text-slate-300 text-sm sm:text-base">هەموو بەرهەمەکان بە ستانداردی بەریتانی دروستکراون؛ لە کاتی کلیکدا ڕەنگی تایبەتی بەرهەمەکە چالاک دەبێت.</p>
+                <span class="text-amber-300 font-black text-sm block mb-2">کۆلێکشنی کارلێکەر</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mb-3">بەرهەمەکانی <span dir="ltr" class="font-serif holo-shimmer">Lune</span></h2>
+                <p class="text-pink-100 font-bold text-sm sm:text-base">هەموو بەرهەمەکان بە ستانداردی کلینیکی بەریتانی داڕێژراون؛ لە کاتی کلیکدا ڕەنگی تایبەتی بەرهەمەکە چالاک دەبێت.</p>
             </div>
 
             <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12" id="category-filters">
-                <button data-cat="all" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all gradient-btn text-white shadow-md">هەموو</button>
-                <button data-cat="makeup" class="cat-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white/10 text-white border border-white/25 hover:bg-white/20">مکیاج</button>
-                <button data-cat="skincare" class="cat-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white/10 text-white border border-white/25 hover:bg-white/20">چاودێری پێست</button>
-                <button data-cat="haircare" class="cat-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white/10 text-white border border-white/25 hover:bg-white/20">شامپۆ و قژ</button>
-                <button data-cat="tools" class="cat-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white/10 text-white border border-white/25 hover:bg-white/20">ئامێری جوانکاری</button>
+                <button data-cat="all" class="cat-btn px-5 py-2.5 rounded-full text-sm font-black transition-all gradient-btn text-white shadow-md">هەموو</button>
+                <button data-cat="makeup" class="cat-btn px-5 py-2.5 rounded-full text-sm font-extrabold transition-all bg-pink-200/10 text-pink-100 border border-amber-400/35 hover:bg-pink-200/20">مکیاج</button>
+                <button data-cat="skincare" class="cat-btn px-5 py-2.5 rounded-full text-sm font-extrabold transition-all bg-pink-200/10 text-pink-100 border border-amber-400/35 hover:bg-pink-200/20">چاودێری پێست</button>
+                <button data-cat="haircare" class="cat-btn px-5 py-2.5 rounded-full text-sm font-extrabold transition-all bg-pink-200/10 text-pink-100 border border-amber-400/35 hover:bg-pink-200/20">شامپۆ و قژ</button>
+                <button data-cat="tools" class="cat-btn px-5 py-2.5 rounded-full text-sm font-extrabold transition-all bg-pink-200/10 text-pink-100 border border-amber-400/35 hover:bg-pink-200/20">ئامێری جوانکاری</button>
             </div>
 
             <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -362,46 +366,46 @@
     </section>
 
     <!-- Interactive Skin Type & Beauty Test -->
-    <section id="skin-test" class="relative z-10 py-20 bg-slate-950/60 backdrop-blur-md border-y border-amber-300/25">
+    <section id="skin-test" class="relative z-10 py-20 bg-[#1B0912]/70 backdrop-blur-md border-y border-amber-400/30">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-10">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-amber-300/40 text-amber-200 text-xs font-bold mb-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-200/15 border border-amber-400/45 text-amber-200 text-xs font-black mb-3">
                     <i data-lucide="wand-2" class="w-4 h-4"></i>
-                    <span>ڕاوێژکاری تایبەتی پێست</span>
+                    <span>ڕاوێژکاری زانستی پێست</span>
                 </span>
-                <h2 class="text-3xl font-extrabold text-white mb-2">تێستی دیاریکردنی جۆری پێست</h2>
-                <p class="text-slate-300 text-sm sm:text-base">جۆری پێست و ئامانجەکەت هەڵبژێرە بۆ ئەوەی باشترین بەرهەمی <span dir="ltr" class="font-serif font-bold text-amber-300">Lune</span>ـت بۆ پێشنیار بکەین.</p>
+                <h2 class="text-3xl font-black text-white mb-2">تێستی دیاریکردنی جۆری پێست</h2>
+                <p class="text-pink-100 font-bold text-sm sm:text-base">بە پێی پێکهاتەی فیسیۆلۆژیی پێست و ئامانجەکەت، وردترین فۆرمولای <span dir="ltr" class="font-serif font-bold text-amber-300">Lune</span>ـت بۆ هەڵدەبژێرین.</p>
             </div>
 
             <div class="lune-card rounded-3xl p-6 sm:p-10">
                 <div class="grid sm:grid-cols-2 gap-6 mb-8">
                     <div>
-                        <label class="block text-sm font-bold text-amber-200 mb-3">١. جۆری پێستت چییە؟</label>
+                        <label class="block text-sm font-black text-amber-200 mb-3">١. جۆری پێستت چییە؟</label>
                         <div class="grid grid-cols-2 gap-2.5" id="quiz-skin-type">
-                            <button type="button" data-value="oily" class="quiz-skin-btn py-3 rounded-xl bg-amber-400/20 border-2 border-amber-300 text-white font-bold text-sm transition-all">چەور</button>
-                            <button type="button" data-value="dry" class="quiz-skin-btn py-3 rounded-xl bg-white/10 border border-white/25 text-slate-200 font-medium text-sm hover:border-amber-300 transition-all">وشک</button>
-                            <button type="button" data-value="combination" class="quiz-skin-btn py-3 rounded-xl bg-white/10 border border-white/25 text-slate-200 font-medium text-sm hover:border-amber-300 transition-all">تێکەڵ</button>
-                            <button type="button" data-value="sensitive" class="quiz-skin-btn py-3 rounded-xl bg-white/10 border border-white/25 text-slate-200 font-medium text-sm hover:border-amber-300 transition-all">هەستیار</button>
+                            <button type="button" data-value="oily" class="quiz-skin-btn py-3 rounded-xl bg-amber-500/20 border-2 border-amber-300 text-white font-black text-sm transition-all">چەور</button>
+                            <button type="button" data-value="dry" class="quiz-skin-btn py-3 rounded-xl bg-pink-200/10 border border-amber-400/30 text-pink-100 font-extrabold text-sm hover:border-amber-300 transition-all">وشک</button>
+                            <button type="button" data-value="combination" class="quiz-skin-btn py-3 rounded-xl bg-pink-200/10 border border-amber-400/30 text-pink-100 font-extrabold text-sm hover:border-amber-300 transition-all">تێکەڵ</button>
+                            <button type="button" data-value="sensitive" class="quiz-skin-btn py-3 rounded-xl bg-pink-200/10 border border-amber-400/30 text-pink-100 font-extrabold text-sm hover:border-amber-300 transition-all">هەستیار</button>
                         </div>
                     </div>
 
                     <div>
-                        <label class="block text-sm font-bold text-amber-200 mb-3">٢. ئامانجی سەرەکیت چییە؟</label>
+                        <label class="block text-sm font-black text-amber-200 mb-3">٢. ئامانجی سەرەکیت چییە؟</label>
                         <div class="grid grid-cols-2 gap-2.5" id="quiz-goal">
-                            <button type="button" data-value="glow" class="quiz-goal-btn py-3 rounded-xl bg-amber-400/20 border-2 border-amber-300 text-white font-bold text-sm transition-all">ڕۆشنکردنەوە</button>
-                            <button type="button" data-value="hydrate" class="quiz-goal-btn py-3 rounded-xl bg-white/10 border border-white/25 text-slate-200 font-medium text-sm hover:border-amber-300 transition-all">شێدارکردنەوە</button>
-                            <button type="button" data-value="makeup" class="quiz-goal-btn py-3 rounded-xl bg-white/10 border border-white/25 text-slate-200 font-medium text-sm hover:border-amber-300 transition-all">مکیاجی نەرم</button>
-                            <button type="button" data-value="hair" class="quiz-goal-btn py-3 rounded-xl bg-white/10 border border-white/25 text-slate-200 font-medium text-sm hover:border-amber-300 transition-all">تەندروستی قژ</button>
+                            <button type="button" data-value="glow" class="quiz-goal-btn py-3 rounded-xl bg-amber-500/20 border-2 border-amber-300 text-white font-black text-sm transition-all">ڕۆشنکردنەوە</button>
+                            <button type="button" data-value="hydrate" class="quiz-goal-btn py-3 rounded-xl bg-pink-200/10 border border-amber-400/30 text-pink-100 font-extrabold text-sm hover:border-amber-300 transition-all">شێدارکردنەوە</button>
+                            <button type="button" data-value="makeup" class="quiz-goal-btn py-3 rounded-xl bg-pink-200/10 border border-amber-400/30 text-pink-100 font-extrabold text-sm hover:border-amber-300 transition-all">مکیاجی نەرم</button>
+                            <button type="button" data-value="hair" class="quiz-goal-btn py-3 rounded-xl bg-pink-200/10 border border-amber-400/30 text-pink-100 font-extrabold text-sm hover:border-amber-300 transition-all">تەندروستی قژ</button>
                         </div>
                     </div>
                 </div>
 
-                <button onclick="runSkinTest()" class="w-full gradient-btn text-white font-bold py-4 rounded-2xl shadow-lg flex items-center justify-center gap-2 transition-all">
+                <button onclick="runSkinTest()" class="w-full gradient-btn text-white font-black py-4 rounded-2xl shadow-lg flex items-center justify-center gap-2 transition-all">
                     <i data-lucide="sparkles" class="w-5 h-5"></i>
                     <span>پێشنیارە تایبەتەکانم ببینە</span>
                 </button>
 
-                <div id="quiz-result" class="hidden mt-8 p-6 rounded-2xl bg-slate-900/85 border border-amber-300/40 shadow-sm"></div>
+                <div id="quiz-result" class="hidden mt-8 p-6 rounded-2xl bg-[#240D18]/90 border border-amber-400/45 shadow-sm"></div>
             </div>
         </div>
     </section>
@@ -410,61 +414,61 @@
     <section id="tutorials" class="relative z-10 py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-amber-300 font-semibold text-sm block mb-2">فێرکاری بەکارهێنان</span>
-                <h2 class="text-3xl font-extrabold text-white mb-3">ڕێنماییەکانی جوانکاری هەنگاو بە هەنگاو</h2>
-                <p class="text-slate-300 text-sm sm:text-base">کلیک لە هەر ڕێنماییەک بکە بۆ بینینی شێوازی دروستی بەکارهێنانی بەرهەمەکان.</p>
+                <span class="text-amber-300 font-black text-sm block mb-2">ئەکادیمیای بەکارهێنان</span>
+                <h2 class="text-3xl font-black text-white mb-3">ڕێنماییەکانی جوانکاری هەنگاو بە هەنگاو</h2>
+                <p class="text-pink-100 font-bold text-sm sm:text-base">کلیک لە هەر ڕێنماییەک بکە بۆ خوێندنەوەی پرۆتۆکۆلی دروستی پاراستنی پێست و قژ.</p>
             </div>
 
             <div class="grid md:grid-cols-3 gap-6">
                 <article onclick="openTutorialModal(0)" class="lune-card rounded-3xl p-5 cursor-pointer group transition-all">
-                    <div class="h-48 rounded-2xl mb-5 relative overflow-hidden bg-slate-900">
+                    <div class="h-48 rounded-2xl mb-5 relative overflow-hidden bg-[#2A0F1D]">
                         <img
                             src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=800&q=80"
                             alt="Morning Skincare Routine"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                            onerror="this.onerror=null; this.src='https://placehold.co/800x500/1E1B4B/FDE68A?text=Skincare';"
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x500/3A1527/F8BBD0?text=Skincare';"
                         />
-                        <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-slate-950/90 text-amber-300 text-xs font-bold shadow-sm">٣ هەنگاو</span>
+                        <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-[#220B17]/95 text-amber-300 text-xs font-black shadow-sm">٣ هەنگاو</span>
                     </div>
-                    <h3 class="text-lg font-bold text-white mb-2 group-hover:text-amber-300 transition-colors">ڕۆتینی بەیانیان بۆ پێستێکی درەوشاوە</h3>
-                    <p class="text-slate-300 text-sm mb-4">چۆن پاککەرەوە، سێرۆم و شێدارکەرەوەی Lune بە ڕیزبەندی دروست بەکاربهێنیت.</p>
-                    <span class="inline-flex items-center gap-1.5 text-sm font-bold text-amber-300">
+                    <h3 class="text-lg font-black text-white mb-2 group-hover:text-amber-300 transition-colors">ڕۆتینی بەیانیان بۆ پێستێکی درەوشاوە</h3>
+                    <p class="text-pink-100/90 font-bold text-sm mb-4">چۆن پاککەرەوە، سێرۆم و شێدارکەرەوەی Lune بە ڕیزبەندی زانستی بەکاربهێنیت.</p>
+                    <span class="inline-flex items-center gap-1.5 text-sm font-black text-amber-300">
                         <span>خوێندنەوە</span>
                         <i data-lucide="arrow-left" class="w-4 h-4"></i>
                     </span>
                 </article>
 
                 <article onclick="openTutorialModal(1)" class="lune-card rounded-3xl p-5 cursor-pointer group transition-all">
-                    <div class="h-48 rounded-2xl mb-5 relative overflow-hidden bg-slate-900">
+                    <div class="h-48 rounded-2xl mb-5 relative overflow-hidden bg-[#2A0F1D]">
                         <img
                             src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80"
                             alt="Soft Glam Makeup"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                            onerror="this.onerror=null; this.src='https://placehold.co/800x500/1E1B4B/FDE68A?text=Makeup';"
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x500/3A1527/F8BBD0?text=Makeup';"
                         />
-                        <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-slate-950/90 text-amber-300 text-xs font-bold shadow-sm">٤ هەنگاو</span>
+                        <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-[#220B17]/95 text-amber-300 text-xs font-black shadow-sm">٤ هەنگاو</span>
                     </div>
-                    <h3 class="text-lg font-bold text-white mb-2 group-hover:text-amber-300 transition-colors">مکیاجی نەرمی ڕۆژانە (Soft Glam)</h3>
-                    <p class="text-slate-300 text-sm mb-4">نهێنی مانەوەی فاوندیەیشن و سووراوی مەخمەلی بە درێژایی ڕۆژ.</p>
-                    <span class="inline-flex items-center gap-1.5 text-sm font-bold text-amber-300">
+                    <h3 class="text-lg font-black text-white mb-2 group-hover:text-amber-300 transition-colors">مکیاجی نەرمی ڕۆژانە (Soft Glam)</h3>
+                    <p class="text-pink-100/90 font-bold text-sm mb-4">نهێنی مانەوەی فاوندیەیشن و سووراوی مەخمەلی بە درێژایی ڕۆژ بێ هەستکردن بە قورسایی.</p>
+                    <span class="inline-flex items-center gap-1.5 text-sm font-black text-amber-300">
                         <span>خوێندنەوە</span>
                         <i data-lucide="arrow-left" class="w-4 h-4"></i>
                     </span>
                 </article>
 
                 <article onclick="openTutorialModal(2)" class="lune-card rounded-3xl p-5 cursor-pointer group transition-all">
-                    <div class="h-48 rounded-2xl mb-5 relative overflow-hidden bg-slate-900">
+                    <div class="h-48 rounded-2xl mb-5 relative overflow-hidden bg-[#2A0F1D]">
                         <img
                             src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80"
                             alt="Hair Care with Keratin"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                            onerror="this.onerror=null; this.src='https://placehold.co/800x500/1E1B4B/FDE68A?text=Hair+Care';"
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x500/3A1527/F8BBD0?text=Hair+Care';"
                         />
-                        <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-slate-950/90 text-amber-300 text-xs font-bold shadow-sm">٣ هەنگاو</span>
+                        <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-[#220B17]/95 text-amber-300 text-xs font-black shadow-sm">٣ هەنگاو</span>
                     </div>
-                    <h3 class="text-lg font-bold text-white mb-2 group-hover:text-amber-300 transition-colors">چاودێری قژ بە شامپۆی کیراتین</h3>
-                    <p class="text-slate-300 text-sm mb-4">چۆن قژی وشک و ماندوو دووبارە بەهێز و بریقەدار دەکەیتەوە.</p>
-                    <span class="inline-flex items-center gap-1.5 text-sm font-bold text-amber-300">
+                    <h3 class="text-lg font-black text-white mb-2 group-hover:text-amber-300 transition-colors">چاودێری قژ بە شامپۆی کیراتین</h3>
+                    <p class="text-pink-100/90 font-bold text-sm mb-4">چۆن قژی وشک و ماندوو دووبارە بەهێز، نەرم و بریقەدار دەکەیتەوە.</p>
+                    <span class="inline-flex items-center gap-1.5 text-sm font-black text-amber-300">
                         <span>خوێندنەوە</span>
                         <i data-lucide="arrow-left" class="w-4 h-4"></i>
                     </span>
@@ -474,31 +478,31 @@
     </section>
 
     <!-- Why Choose Lune -->
-    <section class="relative z-10 py-16 bg-slate-950/55 border-y border-amber-300/25">
+    <section class="relative z-10 py-16 bg-[#1B0912]/65 border-y border-amber-400/30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid md:grid-cols-3 gap-8 text-center">
                 <div class="lune-card rounded-3xl p-8">
-                    <div class="w-14 h-14 rounded-full bg-amber-400/20 text-amber-300 flex items-center justify-center mx-auto mb-4">
+                    <div class="w-14 h-14 rounded-full bg-amber-500/20 text-amber-300 flex items-center justify-center mx-auto mb-4">
                         <i data-lucide="award" class="w-7 h-7"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-white mb-2">کوالیتی بەریتانی</h3>
-                    <p class="text-sm text-slate-300">هەموو بەرهەمەکان بە پێکهاتەی ڕەسەن و ستانداردی ئەوروپی و بەریتانی بەرهەمهێنراون.</p>
+                    <h3 class="text-lg font-black text-white mb-2">کوالیتی بەریتانی</h3>
+                    <p class="text-sm text-pink-100/90 font-bold">هەموو بەرهەمەکان بە پێکهاتەی ڕەسەن و ستانداردی ئەوروپی و بەریتانی بەرهەمهێنراون.</p>
                 </div>
 
                 <div class="lune-card rounded-3xl p-8">
-                    <div class="w-14 h-14 rounded-full bg-amber-400/20 text-amber-300 flex items-center justify-center mx-auto mb-4">
+                    <div class="w-14 h-14 rounded-full bg-amber-500/20 text-amber-300 flex items-center justify-center mx-auto mb-4">
                         <i data-lucide="shield-check" class="w-7 h-7"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-white mb-2">تاقیکراوە لەسەر پێست</h3>
-                    <p class="text-sm text-slate-300">سەلامەت بۆ پێستی هەستیار و بێ هیچ ماددەیەکی زیانبەخش و پارابین.</p>
+                    <h3 class="text-lg font-black text-white mb-2">تاقیکراوە لەسەر پێست</h3>
+                    <p class="text-sm text-pink-100/90 font-bold">سەلامەت بۆ پێستی هەستیار و بێ هیچ ماددەیەکی زیانبەخش و پارابین.</p>
                 </div>
 
                 <div class="lune-card rounded-3xl p-8">
-                    <div class="w-14 h-14 rounded-full bg-amber-400/20 text-amber-300 flex items-center justify-center mx-auto mb-4">
+                    <div class="w-14 h-14 rounded-full bg-amber-500/20 text-amber-300 flex items-center justify-center mx-auto mb-4">
                         <i data-lucide="truck" class="w-7 h-7"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-white mb-2">گەیاندنی خێرا</h3>
-                    <p class="text-sm text-slate-300">گەیاندنی خێرا و سەلامەت بۆ هەموو شارەکانی کوردستان و عێراق بە پاکەتی شاھانە.</p>
+                    <h3 class="text-lg font-black text-white mb-2">گەیاندنی خێرا</h3>
+                    <p class="text-sm text-pink-100/90 font-bold">گەیاندنی خێرا و سەلامەت بۆ هەموو شارەکانی کوردستان و عێراق بە پاکەتی شاھانە.</p>
                 </div>
             </div>
         </div>
@@ -508,56 +512,56 @@
     <section id="contact" class="relative z-10 py-20">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             <div class="text-center max-w-2xl mx-auto mb-4">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-amber-300/40 text-amber-200 text-xs font-bold mb-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-200/15 border border-amber-400/45 text-amber-200 text-xs font-black mb-3">
                     <i data-lucide="heart" class="w-3.5 h-3.5 fill-current"></i>
                     <span>پەیوەندیمان پێوە بکە</span>
                 </span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">زانیارییەکانی پەیوەندی و سۆشیال میدیا</h2>
-                <p class="text-slate-300 text-sm">بۆ داواکاری، پرسیار یان ڕاوێژکاری تایبەتی پێست، هەمیشە لە خزمەتتداین.</p>
+                <h2 class="text-2xl sm:text-3xl font-black text-white mb-2">زانیارییەکانی پەیوەندی و سۆشیال میدیا</h2>
+                <p class="text-pink-100/90 font-bold text-sm">بۆ داواکاری، پرسیار یان ڕاوێژکاری تایبەتی پێست، هەمیشە لە خزمەتتداین.</p>
             </div>
 
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
                 <a href="https://wa.me/9647702132299" target="_blank" rel="noopener noreferrer" class="lune-card rounded-3xl p-6 text-center group flex flex-col items-center">
-                    <div class="w-14 h-14 rounded-full bg-white/15 text-amber-300 flex items-center justify-center mb-4 group-hover:bg-amber-300 group-hover:text-slate-950 transition-colors shadow-sm">
+                    <div class="w-14 h-14 rounded-full bg-pink-200/15 text-amber-300 flex items-center justify-center mb-4 group-hover:bg-amber-300 group-hover:text-[#2B0A18] transition-colors shadow-sm">
                         <i data-lucide="phone-call" class="w-6 h-6"></i>
                     </div>
-                    <span class="text-xs font-semibold text-amber-200 mb-1">مۆبایل / واتسئاپ</span>
-                    <span dir="ltr" class="text-base font-extrabold text-white">07702132299</span>
+                    <span class="text-xs font-black text-amber-200 mb-1">مۆبایل / واتسئاپ</span>
+                    <span dir="ltr" class="text-base font-black text-white">07702132299</span>
                 </a>
 
                 <a href="mailto:info@lunebeauty.uk" class="lune-card rounded-3xl p-6 text-center group flex flex-col items-center">
-                    <div class="w-14 h-14 rounded-full bg-white/15 text-amber-300 flex items-center justify-center mb-4 group-hover:bg-amber-300 group-hover:text-slate-950 transition-colors shadow-sm">
+                    <div class="w-14 h-14 rounded-full bg-pink-200/15 text-amber-300 flex items-center justify-center mb-4 group-hover:bg-amber-300 group-hover:text-[#2B0A18] transition-colors shadow-sm">
                         <i data-lucide="mail" class="w-6 h-6"></i>
                     </div>
-                    <span class="text-xs font-semibold text-amber-200 mb-1">ئیمەیڵ</span>
-                    <span dir="ltr" class="text-sm font-extrabold text-white break-all">info@lunebeauty.uk</span>
+                    <span class="text-xs font-black text-amber-200 mb-1">ئیمەیڵ</span>
+                    <span dir="ltr" class="text-sm font-black text-white break-all">info@lunebeauty.uk</span>
                 </a>
 
                 <a href="https://www.instagram.com/lune_beautty/" target="_blank" rel="noopener noreferrer" class="lune-card rounded-3xl p-6 text-center group flex flex-col items-center">
-                    <div class="w-14 h-14 rounded-full bg-white/15 text-amber-300 flex items-center justify-center mb-4 group-hover:bg-amber-300 group-hover:text-slate-950 transition-colors shadow-sm">
+                    <div class="w-14 h-14 rounded-full bg-pink-200/15 text-amber-300 flex items-center justify-center mb-4 group-hover:bg-amber-300 group-hover:text-[#2B0A18] transition-colors shadow-sm">
                         <i data-lucide="instagram" class="w-6 h-6"></i>
                     </div>
-                    <span class="text-xs font-semibold text-amber-200 mb-1">Instagram</span>
-                    <span dir="ltr" class="text-base font-extrabold text-white">@lune_beautty</span>
+                    <span class="text-xs font-black text-amber-200 mb-1">Instagram</span>
+                    <span dir="ltr" class="text-base font-black text-white">@lune_beautty</span>
                 </a>
 
                 <a href="https://www.tiktok.com/@lune_beautty" target="_blank" rel="noopener noreferrer" class="lune-card rounded-3xl p-6 text-center group flex flex-col items-center">
-                    <div class="w-14 h-14 rounded-full bg-white/15 text-amber-300 flex items-center justify-center mb-4 group-hover:bg-amber-300 group-hover:text-slate-950 transition-colors shadow-sm">
+                    <div class="w-14 h-14 rounded-full bg-pink-200/15 text-amber-300 flex items-center justify-center mb-4 group-hover:bg-amber-300 group-hover:text-[#2B0A18] transition-colors shadow-sm">
                         <i data-lucide="music-2" class="w-6 h-6"></i>
                     </div>
-                    <span class="text-xs font-semibold text-amber-200 mb-1">TikTok</span>
-                    <span dir="ltr" class="text-base font-extrabold text-white">@lune_beautty</span>
+                    <span class="text-xs font-black text-amber-200 mb-1">TikTok</span>
+                    <span dir="ltr" class="text-base font-black text-white">@lune_beautty</span>
                 </a>
             </div>
 
             <div class="lune-card rounded-[2.5rem] p-8 sm:p-12 text-center">
-                <span class="text-amber-300 font-semibold text-sm block mb-2">بەردەوام لە پەیوەندیدا بە</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-3">بەشداربە لە هەواڵنامەی <span dir="ltr" class="font-serif text-amber-300">Lune</span></h2>
-                <p class="text-slate-300 text-sm mb-8">یەکەم کەس بە کە ئاگاداری داشکاندنە تایبەتەکان و بەرهەمە نوێیەکان دەبێتەوە.</p>
+                <span class="text-amber-300 font-black text-sm block mb-2">بەردەوام لە پەیوەندیدا بە</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-white mb-3">بەشداربە لە هەواڵنامەی <span dir="ltr" class="font-serif text-amber-300">Lune</span></h2>
+                <p class="text-pink-100/90 font-bold text-sm mb-8">یەکەم کەس بە کە ئاگاداری داشکاندنە تایبەتەکان و بەرهەمە نوێیەکان دەبێتەوە.</p>
 
                 <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
-                    <input type="email" required placeholder="ئیمەیڵەکەت بنووسە..." class="flex-1 bg-slate-900/80 border border-amber-300/40 text-white rounded-full px-5 py-3.5 text-sm focus:outline-none focus:border-amber-300">
-                    <button type="submit" class="gradient-btn text-white font-bold px-8 py-3.5 rounded-full shadow-md transition-all shrink-0">
+                    <input type="email" required placeholder="ئیمەیڵەکەت بنووسە..." class="flex-1 bg-[#220B17]/85 border border-amber-400/45 text-white font-bold rounded-full px-5 py-3.5 text-sm focus:outline-none focus:border-amber-300">
+                    <button type="submit" class="gradient-btn text-white font-black px-8 py-3.5 rounded-full shadow-md transition-all shrink-0">
                         تۆمارکردن
                     </button>
                 </form>
@@ -566,35 +570,35 @@
     </section>
 
     <!-- Footer -->
-    <footer class="relative z-10 bg-slate-950/90 border-t border-amber-300/25 pt-12 pb-8">
+    <footer class="relative z-10 bg-[#180710]/92 border-t border-amber-400/30 pt-12 pb-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-pink-200/15">
                 <div dir="ltr" class="text-center md:text-left">
                     <span class="font-serif text-3xl font-bold text-amber-300">Lune</span>
-                    <p class="text-xs text-slate-400 mt-1">British Standard Luxury Cosmetics</p>
+                    <p class="text-xs text-pink-200/75 font-bold mt-1">British Standard Luxury Cosmetics</p>
                 </div>
 
-                <div class="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-semibold text-white" dir="ltr">
-                    <a href="https://wa.me/9647702132299" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-amber-300 hover:text-slate-950 text-amber-200 border border-amber-300/30 transition-colors">
+                <div class="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-black text-white" dir="ltr">
+                    <a href="https://wa.me/9647702132299" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pink-200/10 hover:bg-amber-300 hover:text-[#2B0A18] text-amber-200 border border-amber-400/35 transition-colors">
                         <i data-lucide="phone" class="w-4 h-4"></i>
                         <span>07702132299</span>
                     </a>
-                    <a href="mailto:info@lunebeauty.uk" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-amber-300 hover:text-slate-950 text-amber-200 border border-amber-300/30 transition-colors">
+                    <a href="mailto:info@lunebeauty.uk" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pink-200/10 hover:bg-amber-300 hover:text-[#2B0A18] text-amber-200 border border-amber-400/35 transition-colors">
                         <i data-lucide="mail" class="w-4 h-4"></i>
                         <span>info@lunebeauty.uk</span>
                     </a>
-                    <a href="https://www.instagram.com/lune_beautty/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-amber-300 hover:text-slate-950 text-amber-200 border border-amber-300/30 transition-colors" aria-label="Instagram">
+                    <a href="https://www.instagram.com/lune_beautty/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pink-200/10 hover:bg-amber-300 hover:text-[#2B0A18] text-amber-200 border border-amber-400/35 transition-colors" aria-label="Instagram">
                         <i data-lucide="instagram" class="w-4 h-4"></i>
                         <span>@lune_beautty</span>
                     </a>
-                    <a href="https://www.tiktok.com/@lune_beautty" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-amber-300 hover:text-slate-950 text-amber-200 border border-amber-300/30 transition-colors" aria-label="TikTok">
+                    <a href="https://www.tiktok.com/@lune_beautty" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pink-200/10 hover:bg-amber-300 hover:text-[#2B0A18] text-amber-200 border border-amber-400/35 transition-colors" aria-label="TikTok">
                         <i data-lucide="music-2" class="w-4 h-4"></i>
                         <span>@lune_beautty</span>
                     </a>
                 </div>
             </div>
 
-            <div class="text-center text-xs sm:text-sm text-slate-400 pt-6" dir="ltr">
+            <div class="text-center text-xs sm:text-sm text-pink-200/75 font-bold pt-6" dir="ltr">
                 © 2026 Lune Cosmetics. All rights reserved.
             </div>
         </div>
@@ -602,25 +606,25 @@
 
     <!-- Slide-out Shopping Cart Drawer -->
     <div id="cart-overlay" onclick="toggleCart()" class="hidden fixed inset-0 bg-black/60 backdrop-blur-xs z-50"></div>
-    <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-slate-950 text-white z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col border-r border-amber-300/30">
-        <div class="p-6 border-b border-white/15 flex items-center justify-between bg-slate-900">
-            <h3 class="text-lg font-extrabold text-amber-300 flex items-center gap-2">
+    <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-[#1D0914] text-white z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col border-r border-amber-400/35">
+        <div class="p-6 border-b border-pink-200/15 flex items-center justify-between bg-[#2B0E1D]">
+            <h3 class="text-lg font-black text-amber-300 flex items-center gap-2">
                 <i data-lucide="shopping-bag" class="w-5 h-5"></i>
                 <span>سەبەتەی کڕین</span>
             </h3>
-            <button onclick="toggleCart()" class="p-2 rounded-full hover:bg-white/10 text-slate-200 transition-colors" aria-label="داخستن">
+            <button onclick="toggleCart()" class="p-2 rounded-full hover:bg-white/10 text-pink-100 transition-colors" aria-label="داخستن">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
         </div>
 
         <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
 
-        <div class="p-6 border-t border-white/15 bg-slate-900/90">
+        <div class="p-6 border-t border-pink-200/15 bg-[#260C19]/95">
             <div class="flex items-center justify-between mb-4">
-                <span class="font-bold text-slate-200">کۆی گشتی:</span>
-                <span id="cart-total-price" class="text-xl font-extrabold text-amber-300">٠ هەزار د.ع</span>
+                <span class="font-black text-pink-100">کۆی گشتی:</span>
+                <span id="cart-total-price" class="text-xl font-black text-amber-300">٠ هەزار د.ع</span>
             </div>
-            <button onclick="openCheckoutModal()" class="w-full gradient-btn text-white font-bold py-4 rounded-2xl shadow-lg transition-all">
+            <button onclick="openCheckoutModal()" class="w-full gradient-btn text-white font-black py-4 rounded-2xl shadow-lg transition-all">
                 تەواوکردنی داواکاری
             </button>
         </div>
@@ -628,74 +632,74 @@
 
     <!-- Order & Location Checkout Modal -->
     <div id="checkout-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-        <div class="bg-slate-950 text-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative border border-amber-300/40 max-h-[92vh] overflow-y-auto">
+        <div class="bg-[#1D0914] text-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative border border-amber-400/45 max-h-[92vh] overflow-y-auto">
             <button onclick="closeCheckoutModal()" class="absolute top-4 left-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white" aria-label="داخستن">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
-            <h3 class="text-xl font-extrabold text-amber-300 mb-1">تەواوکردنی داواکاری</h3>
-            <p class="text-xs text-slate-300 mb-5">بێ دیاریکردنی <strong>لۆکەیشن</strong> داواکاری تۆمار ناکرێت.</p>
+            <h3 class="text-xl font-black text-amber-300 mb-1">تەواوکردنی داواکاری</h3>
+            <p class="text-xs text-pink-100/85 font-bold mb-5">بێ دیاریکردنی <strong>لۆکەیشن</strong> داواکاری تۆمار ناکرێت.</p>
 
             <form id="order-checkout-form" class="space-y-3.5 text-right">
                 <div>
-                    <label class="block text-xs font-bold text-slate-200 mb-1">ناوی سیانی *</label>
-                    <input id="co-name" type="text" required placeholder="نموونە: سارا محەمەد" class="w-full bg-slate-900 border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-300">
+                    <label class="block text-xs font-black text-pink-100 mb-1">ناوی سیانی *</label>
+                    <input id="co-name" type="text" required placeholder="نموونە: سارا محەمەد" class="w-full bg-[#2B0E1D] border border-amber-400/30 rounded-xl px-4 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-amber-300">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-200 mb-1">ژمارە مۆبایل *</label>
-                    <input id="co-phone" type="tel" required dir="ltr" placeholder="0770..." class="w-full bg-slate-900 border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white text-right focus:outline-none focus:border-amber-300">
+                    <label class="block text-xs font-black text-pink-100 mb-1">ژمارە مۆبایل *</label>
+                    <input id="co-phone" type="tel" required dir="ltr" placeholder="0770..." class="w-full bg-[#2B0E1D] border border-amber-400/30 rounded-xl px-4 py-2.5 text-sm font-bold text-white text-right focus:outline-none focus:border-amber-300">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-200 mb-1">شار و ناونیشانی ورد *</label>
-                    <input id="co-address" type="text" required placeholder="نموونە: سلێمانی - بەختیاری - نزیک..." class="w-full bg-slate-900 border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-300">
+                    <label class="block text-xs font-black text-pink-100 mb-1">شار و ناونیشانی ورد *</label>
+                    <input id="co-address" type="text" required placeholder="نموونە: سلێمانی - بەختیاری - نزیک..." class="w-full bg-[#2B0E1D] border border-amber-400/30 rounded-xl px-4 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-amber-300">
                 </div>
 
                 <!-- Required Waze + GPS Location Block -->
-                <div class="p-3.5 rounded-2xl bg-slate-900 border border-amber-300/35 space-y-2.5">
+                <div class="p-3.5 rounded-2xl bg-[#2B0E1D] border border-amber-400/40 space-y-2.5">
                     <div class="flex items-center justify-between gap-2 flex-wrap">
-                        <label class="block text-xs font-bold text-amber-300">لۆکەیشن (Waze / GPS) *</label>
+                        <label class="block text-xs font-black text-amber-300">لۆکەیشن (Waze / GPS) *</label>
                         <div class="flex items-center gap-1.5">
-                            <button type="button" onclick="fetchGpsAndWaze()" class="inline-flex items-center gap-1 text-[11px] font-bold px-3 py-1.5 rounded-lg gradient-btn text-white shadow-sm">
+                            <button type="button" onclick="fetchGpsAndWaze()" class="inline-flex items-center gap-1 text-[11px] font-black px-3 py-1.5 rounded-lg gradient-btn text-white shadow-sm">
                                 <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
                                 <span id="gps-btn-text">لۆکەیشنی ئۆتۆماتیک</span>
                             </button>
-                            <a id="waze-open-btn" href="https://waze.com/ul" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white">
+                            <a id="waze-open-btn" href="https://waze.com/ul" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1 text-[11px] font-black px-2.5 py-1.5 rounded-lg bg-[#9C5A34] hover:bg-[#B4693E] text-white">
                                 <span>Waze</span>
                             </a>
                         </div>
                     </div>
-                    <input id="co-location" type="text" required placeholder="بە دوگمەی (لۆکەیشنی ئۆتۆماتیک) وەربگرە..." class="w-full bg-slate-950 border border-white/20 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-amber-300">
-                    <p id="co-location-error" class="hidden text-[11px] text-rose-400 font-semibold"></p>
+                    <input id="co-location" type="text" required placeholder="بە دوگمەی (لۆکەیشنی ئۆتۆماتیک) وەربگرە..." class="w-full bg-[#180710] border border-amber-400/30 rounded-xl px-3.5 py-2 text-xs font-bold text-white focus:outline-none focus:border-amber-300">
+                    <p id="co-location-error" class="hidden text-[11px] text-pink-300 font-black"></p>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-200 mb-1">شێوازی پارەدان</label>
-                    <select id="co-payment" class="w-full bg-slate-900 border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-300">
+                    <label class="block text-xs font-black text-pink-100 mb-1">شێوازی پارەدان</label>
+                    <select id="co-payment" class="w-full bg-[#2B0E1D] border border-amber-400/30 rounded-xl px-4 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-amber-300">
                         <option value="گەیاندن (Cash on Delivery)">گەیاندن (Cash on Delivery)</option>
                         <option value="حەواڵە / QR (دواتر وێنەی پسوڵە دەدەم)">حەواڵە / QR (دواتر وێنەی پسوڵە دەدەم)</option>
                     </select>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-200 mb-1">تێبینی (ئارەزوومەندانە)</label>
-                    <textarea id="co-note" rows="2" placeholder="کاتی گونجاوی پەیوەندی..." class="w-full bg-slate-900 border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-300"></textarea>
+                    <label class="block text-xs font-black text-pink-100 mb-1">تێبینی (ئارەزوومەندانە)</label>
+                    <textarea id="co-note" rows="2" placeholder="کاتی گونجاوی پەیوەندی..." class="w-full bg-[#2B0E1D] border border-amber-400/30 rounded-xl px-4 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-amber-300"></textarea>
                 </div>
 
-                <div class="p-3.5 rounded-2xl bg-slate-900 border border-white/15 flex items-center justify-between">
-                    <span class="text-xs font-bold text-slate-200">کۆی گشتی داواکاری:</span>
-                    <span id="co-total" class="text-base font-extrabold text-amber-300">٠ هەزار د.ع</span>
+                <div class="p-3.5 rounded-2xl bg-[#2B0E1D] border border-pink-200/15 flex items-center justify-between">
+                    <span class="text-xs font-black text-pink-100">کۆی گشتی داواکاری:</span>
+                    <span id="co-total" class="text-base font-black text-amber-300">٠ هەزار د.ع</span>
                 </div>
 
-                <button type="submit" class="w-full gradient-btn text-white font-bold py-3.5 rounded-2xl shadow-md flex items-center justify-center gap-2">
+                <button type="submit" class="w-full gradient-btn text-white font-black py-3.5 rounded-2xl shadow-md flex items-center justify-center gap-2">
                     <i data-lucide="send" class="w-4 h-4"></i>
                     <span>ناردن بۆ WhatsApp</span>
                 </button>
 
                 <div class="grid grid-cols-2 gap-2 pt-1">
-                    <button type="button" onclick="sendViaSocial('instagram')" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 text-xs font-bold flex items-center justify-center gap-1.5">
+                    <button type="button" onclick="sendViaSocial('instagram')" class="py-2.5 px-3 rounded-xl bg-pink-200/10 hover:bg-pink-200/20 text-amber-200 text-xs font-black flex items-center justify-center gap-1.5">
                         <i data-lucide="instagram" class="w-4 h-4"></i>
                         <span>کۆپی + Instagram</span>
                     </button>
-                    <button type="button" onclick="sendViaSocial('tiktok')" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 text-xs font-bold flex items-center justify-center gap-1.5">
+                    <button type="button" onclick="sendViaSocial('tiktok')" class="py-2.5 px-3 rounded-xl bg-pink-200/10 hover:bg-pink-200/20 text-amber-200 text-xs font-black flex items-center justify-center gap-1.5">
                         <i data-lucide="music-2" class="w-4 h-4"></i>
                         <span>کۆپی + TikTok</span>
                     </button>
@@ -706,7 +710,7 @@
 
     <!-- Product Quick View Modal -->
     <div id="product-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-        <div class="bg-slate-950 text-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative border border-amber-300/40 max-h-[90vh] overflow-y-auto">
+        <div class="bg-[#1D0914] text-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative border border-amber-400/45 max-h-[90vh] overflow-y-auto">
             <button onclick="closeProductModal()" class="absolute top-4 left-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white" aria-label="داخستن">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
@@ -716,7 +720,7 @@
 
     <!-- Tutorial Modal -->
     <div id="tutorial-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-        <div class="bg-slate-950 text-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative border border-amber-300/40">
+        <div class="bg-[#1D0914] text-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative border border-amber-400/45">
             <button onclick="closeTutorialModal()" class="absolute top-4 left-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white" aria-label="داخستن">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
@@ -725,7 +729,7 @@
     </div>
 
     <!-- Toast Notification -->
-    <div id="toast" class="hidden fixed bottom-6 right-6 z-50 gradient-btn text-white px-6 py-3.5 rounded-2xl shadow-xl flex items-center gap-2.5 text-sm font-semibold">
+    <div id="toast" class="hidden fixed bottom-6 right-6 z-50 gradient-btn text-white px-6 py-3.5 rounded-2xl shadow-xl flex items-center gap-2.5 text-sm font-black">
         <i data-lucide="check-circle" class="w-5 h-5"></i>
         <span id="toast-msg">بە سەرکەوتوویی زیادکرا بۆ سەبەتە!</span>
     </div>
@@ -742,17 +746,17 @@
         const products = [
             {
                 id: 1,
-                name: "سێرۆمی زێڕینی ڕۆشنکەرەوە",
+                name: "سێرۆمی برۆنزی ڕۆشنکەرەوە",
                 brandSub: "Lune Radiance Serum",
                 category: "skincare",
                 priceK: 42,
                 oldPriceK: 57,
                 rating: 4.9,
                 image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=700&q=80",
-                bg: "from-amber-900/50 to-rose-900/50",
-                theme: { accent: "#F59E0B", deep: "#B45309", soft: "rgba(245, 158, 11, 0.28)", glow: "rgba(245, 158, 11, 0.5)", gold: "#FDE68A" },
-                badge: "🎄 سەری ساڵ ٢٦٪",
-                desc: "سێرۆمی ڤیتامین C بە کوالیتی بەریتانی بۆ ڕۆشنکردنەوە و شێدارکردنەوەی پێست.",
+                bg: "from-[#5C2C16]/70 to-[#6A1038]/70",
+                theme: { accent: "#C67D53", deep: "#7C3F1D", soft: "rgba(198, 125, 83, 0.30)", glow: "rgba(198, 125, 83, 0.52)", bronze: "#E0A47B" },
+                badge: "🎄 کریسمس ٢٦٪",
+                desc: "فۆرمولای چڕی ڤیتامین C لەگەڵ دژەئۆکسیدەکان؛ بەربەستی پێست بەهێز دەکات و درەوشانەوەیەکی زیندوو و پڕ متمانە دەبەخشێت.",
                 skinTypes: ["dry", "combination", "sensitive"],
                 goals: ["glow", "hydrate"]
             },
@@ -765,10 +769,10 @@
                 oldPriceK: 33,
                 rating: 4.8,
                 image: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=700&q=80",
-                bg: "from-rose-900/50 to-pink-900/50",
-                theme: { accent: "#F43F5E", deep: "#9F1239", soft: "rgba(244, 63, 94, 0.28)", glow: "rgba(244, 63, 94, 0.5)", gold: "#FDA4AF" },
+                bg: "from-[#880E4F]/70 to-[#6E3B20]/65",
+                theme: { accent: "#D81B60", deep: "#880E4F", soft: "rgba(216, 27, 96, 0.30)", glow: "rgba(216, 27, 96, 0.52)", bronze: "#F48FB1" },
                 badge: "نوێ",
-                desc: "ڕەنگی پەمەیی ناسک، بۆ ماوەی ١٢ کاتژمێر دەمێنێتەوە بێ وشککردنی لێو.",
+                desc: "پەمەیییەکی ناسک بە هەستێکی مەخمەلی؛ بۆ ماوەی ١٢ کاتژمێر دەمێنێتەوە بێ وشککردنەوەی چینە ڕووکەشەکەی لێو.",
                 skinTypes: ["oily", "dry", "combination", "sensitive"],
                 goals: ["makeup"]
             },
@@ -781,26 +785,26 @@
                 oldPriceK: 40,
                 rating: 4.9,
                 image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80",
-                bg: "from-purple-900/50 to-fuchsia-900/50",
-                theme: { accent: "#A855F7", deep: "#6B21A8", soft: "rgba(168, 85, 247, 0.28)", glow: "rgba(168, 85, 247, 0.5)", gold: "#E9D5FF" },
+                bg: "from-[#6A1B4D]/70 to-[#5A321F]/70",
+                theme: { accent: "#AD1457", deep: "#560027", soft: "rgba(173, 20, 87, 0.30)", glow: "rgba(173, 20, 87, 0.52)", bronze: "#E3A6B6" },
                 badge: "پڕفرۆشترین",
-                desc: "بێ سولفات، بۆ بەهێزکردن و بریقەدارکردنی قژی وشک و بۆیاخکراو.",
+                desc: "بێ سولفات و پارێزەر بۆ کۆتایی تاڵەکانی قژ؛ کیراتینی ڕووەکی قژی ماندوو دەگەڕێنێتەوە بۆ نەرمی و بریقەی سروشتی.",
                 skinTypes: ["oily", "dry", "combination", "sensitive"],
                 goals: ["hair"]
             },
             {
                 id: 4,
-                name: "کۆمەڵە فڵچەی ڕۆز گۆڵد",
-                brandSub: "Lune Rose Gold Brush Set",
+                name: "کۆمەڵە فڵچەی ڕۆز و برۆنز",
+                brandSub: "Lune Rose Bronze Brush Set",
                 category: "tools",
                 priceK: 48,
                 oldPriceK: 68,
                 rating: 4.7,
                 image: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=700&q=80",
-                bg: "from-orange-900/50 to-amber-900/50",
-                theme: { accent: "#FB923C", deep: "#9A3412", soft: "rgba(251, 146, 60, 0.28)", glow: "rgba(251, 146, 60, 0.5)", gold: "#FED7AA" },
+                bg: "from-[#7C3F1D]/70 to-[#5C1A33]/70",
+                theme: { accent: "#B4693E", deep: "#6B3519", soft: "rgba(180, 105, 62, 0.30)", glow: "rgba(180, 105, 62, 0.52)", bronze: "#F3C6A5" },
                 badge: "داشکاندنی ٢٩٪",
-                desc: "٨ فڵچەی زۆر نەرم و کوالیتی بەرز لەگەڵ جانتایەکی شیک.",
+                desc: "٨ فڵچەی ئەندازیاری و نەرم لەگەڵ جانتایەکی برۆنزی؛ بڵاوکردنەوەی یەکسان و بێ هێڵ بۆ مکیاجی پڕۆفیشناڵ.",
                 skinTypes: ["oily", "dry", "combination", "sensitive"],
                 goals: ["makeup"]
             },
@@ -813,10 +817,10 @@
                 oldPriceK: 45,
                 rating: 4.9,
                 image: "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=700&q=80",
-                bg: "from-sky-900/50 to-cyan-900/50",
-                theme: { accent: "#38BDF8", deep: "#0369A1", soft: "rgba(56, 189, 248, 0.28)", glow: "rgba(56, 189, 248, 0.5)", gold: "#BAE6FD" },
+                bg: "from-[#4A263A]/70 to-[#5A3928]/70",
+                theme: { accent: "#C2185B", deep: "#6A3B20", soft: "rgba(244, 143, 177, 0.28)", glow: "rgba(194, 24, 91, 0.48)", bronze: "#F8BBD0" },
                 badge: "❄️ هۆلۆگرام",
-                desc: "شێدارکردنەوەی قووڵ بۆ ماوەی ٢٤ کاتژمێر، گونجاو بۆ پێستی هەستیار و وشک.",
+                desc: "قوفڵکردنی ئاو لە ناو پێستدا بۆ ماوەی ٢٤ کاتژمێر؛ چارەسەرێکی زانستی بۆ وشکیی زستانە و هەستیاریی پێست.",
                 skinTypes: ["dry", "sensitive"],
                 goals: ["hydrate"]
             },
@@ -829,10 +833,10 @@
                 oldPriceK: 51,
                 rating: 4.8,
                 image: "https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?auto=format&fit=crop&w=700&q=80",
-                bg: "from-pink-900/50 to-rose-900/50",
-                theme: { accent: "#EC4899", deep: "#9D174D", soft: "rgba(236, 72, 153, 0.28)", glow: "rgba(236, 72, 153, 0.5)", gold: "#FBCFE8" },
+                bg: "from-[#880E4F]/70 to-[#4E2A1E]/70",
+                theme: { accent: "#EC407A", deep: "#880E4F", soft: "rgba(236, 64, 122, 0.30)", glow: "rgba(236, 64, 122, 0.50)", bronze: "#F48FB1" },
                 badge: "کوالیتی بەریتانی",
-                desc: "داپۆشینی مامناوەند و زۆر سروشتی، بێ قورسکردنی پێست.",
+                desc: "داپۆشینی هەناسەدەر و هاوسەنگ کە وەک پێستی دووەم دەردەکەوێت و ڕووناکییەکی پەمەیی-برۆنزیی سەرنجڕاکێش دەدات.",
                 skinTypes: ["oily", "combination"],
                 goals: ["makeup", "glow"]
             },
@@ -845,10 +849,10 @@
                 oldPriceK: 42,
                 rating: 4.9,
                 image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=700&q=80",
-                bg: "from-emerald-900/50 to-teal-900/50",
-                theme: { accent: "#10B981", deep: "#047857", soft: "rgba(16, 185, 129, 0.28)", glow: "rgba(16, 185, 129, 0.5)", gold: "#A7F3D0" },
+                bg: "from-[#6E3B20]/70 to-[#4D172E]/70",
+                theme: { accent: "#A45A32", deep: "#5C2C16", soft: "rgba(164, 90, 50, 0.30)", glow: "rgba(164, 90, 50, 0.50)", bronze: "#E6B89C" },
                 badge: "ئۆفەر",
-                desc: "قژی ماندوو لە ڕەگەوە تا سەر نەرم و بریقەدار دەکات.",
+                desc: "تێکەڵەی زانستی ڕۆنی ئەرگان و هەنگوین بۆ چاککردنەوەی تاڵە زیانلێکەوتووەکان و گەڕاندنەوەی نەرمیی قژ.",
                 skinTypes: ["dry", "combination", "oily", "sensitive"],
                 goals: ["hair"]
             },
@@ -861,10 +865,10 @@
                 oldPriceK: 36,
                 rating: 4.8,
                 image: "https://images.unsplash.com/photo-1590439471364-192aa70c0b53?auto=format&fit=crop&w=700&q=80",
-                bg: "from-fuchsia-900/50 to-pink-900/50",
-                theme: { accent: "#E879F9", deep: "#86198F", soft: "rgba(232, 121, 249, 0.28)", glow: "rgba(232, 121, 249, 0.5)", gold: "#F5D0FE" },
+                bg: "from-[#880E4F]/70 to-[#6A3B20]/70",
+                theme: { accent: "#C2185B", deep: "#6E3B20", soft: "rgba(194, 24, 91, 0.30)", glow: "rgba(194, 24, 91, 0.50)", bronze: "#F8BBD0" },
                 badge: "شاھانە",
-                desc: "بەردی سروشتی پەمەیی بۆ چالاککردنی سووڕی خوێن و کەمکردنەوەی ئاوسانی چاو.",
+                desc: "بەردی سروشتی پەمەیی بۆ هاندانی سووڕی لیمفاوی و کەمکردنەوەی ئاوسانی بەیانیانی دەموچاو بە ئارامییەکی تەواو.",
                 skinTypes: ["oily", "dry", "combination", "sensitive"],
                 goals: ["glow", "hydrate"]
             },
@@ -877,8 +881,8 @@
                 oldPriceK: 30,
                 rating: 5.0,
                 image: "centella.JPG",
-                bg: "from-indigo-900/50 to-blue-900/50",
-                theme: { accent: "#6366F1", deep: "#3730A3", soft: "rgba(99, 102, 241, 0.28)", glow: "rgba(99, 102, 241, 0.5)", gold: "#C7D2FE" },
+                bg: "from-[#5A2641]/70 to-[#6A3B20]/70",
+                theme: { accent: "#9C4A68", deep: "#4E1D34", soft: "rgba(156, 74, 104, 0.30)", glow: "rgba(156, 74, 104, 0.50)", bronze: "#E8B4C6" },
                 badge: "داشکاندنی تایبەت",
                 desc: "نرخ ٣٠ ھەزار، دوای داشکاندن ٢٥ ھەزار — پاراستنێکی زانستی و ناسک بە Centella Asiatica و Hyaluronic Acid بێ White Cast.",
                 usageSummary: "کۆتا هەنگاوی بەیانیان (یاسای دوو پەنجە، ١٥ خولەک پێش خۆر، نوێکردنەوە هەر ٢–٣ کاتژمێر).",
@@ -899,18 +903,18 @@
             {
                 title: "ڕۆتینی بەیانیان بۆ پێستێکی درەوشاوە",
                 steps: [
-                    "سەرەتا ڕووخسارت بە ئاوی شلەتێن و پاککەرەوەی نەرم بشۆ.",
-                    "٣ دڵۆپ لە سێرۆمی زێڕینی Lune Radiance بدە لە ڕووخسارت و بە نەرمی بڵاوی بکەرەوە.",
-                    "دوای ٢ خولەک، کرێمی شێدارکەرەوەی Lune Hydra Cloud و دژەخۆر بەکاربهێنە."
+                    "سەرەتا ڕووخسارت بە ئاوی شلەتێن و پاککەرەوەی نەرم بشۆ تا چەوریی زیادە لابچێت بێ تێکدانی بەربەستی پێست.",
+                    "٣ دڵۆپ لە سێرۆمی ڕۆشنکەرەوەی Lune بدە لە ڕووخسارت و بە جووڵەی سەرەوەوە بڵاوی بکەرەوە.",
+                    "دوای ٢ خولەک، کرێمی شێدارکەرەوەی Lune Hydra Cloud و دژەخۆر بەکاربهێنە بۆ پاراستنی تەواوی ڕۆژ."
                 ]
             },
             {
                 title: "مکیاجی نەرمی ڕۆژانە (Soft Glam)",
                 steps: [
-                    "پێش مکیاج پێستت بە شێدارکەرەوەیەک ئامادە بکە.",
-                    "بە فڵچەی نەرمی ڕۆز گۆڵدی Lune فاوندیەیشنەکەت بە یەکسانی دابەش بکە.",
-                    "کەمێک سەرڕوومەتی پەمەیی بەکاربهێنە بۆ دیمەنێکی تازە و کچانە.",
-                    "لە کۆتاییدا سووراوی مەخمەلی Lune Velvet Matte بەکاربهێنە."
+                    "پێش مکیاج پێستت بە شێدارکەرەوەیەک ئامادە بکە تا دەرکەوتنی هێڵە وردەکان کەم ببێتەوە.",
+                    "بە فڵچەی نەرمی ڕۆز و برۆنزی Lune فاوندیەیشنەکەت بە یەکسانی دابەش بکە.",
+                    "کەمێک سەرڕوومەتی پەمەیی-برۆنزی بەکاربهێنە بۆ دیمەنێکی زیندوو و ئەکادیمی.",
+                    "لە کۆتاییدا سووراوی مەخمەلی Lune Velvet Matte بەکاربهێنە بۆ کۆتایییەکی بێهاوتا."
                 ]
             },
             {
@@ -918,7 +922,7 @@
                 steps: [
                     "شامپۆی کیراتین و گوڵەباخی Lune تەنها بۆ پێستی سەر و ڕەگی قژ بەکاربهێنە.",
                     "دواتر ماسکی قژی ئەرگان بدە لە خوارەوەی قژت و بۆ ٥–١٠ خولەک لێی بگەڕێ.",
-                    "بە ئاوی شلەتێن بیشۆ و بە هەوای فێنک وشکی بکەرەوە."
+                    "بە ئاوی شلەتێن بیشۆ و بە هەوای فێنک وشکی بکەرەوە بۆ پاراستنی بریقەی تاڵەکان."
                 ]
             }
         ];
@@ -926,11 +930,11 @@
         let cart = [];
         let selectedSkin = 'oily';
         let selectedGoal = 'glow';
-        let canvasAccent = '#F43F5E';
+        let canvasAccent = '#C2185B';
 
         lucide.createIcons();
 
-        // 3D Christmas Tree, Hologram Rings & Snow Canvas
+        // Realistic 3D Christmas Tree, Pink-Bronze Halo & Crystal Snow Canvas
         (function initHolidayCanvas() {
             const canvas = document.getElementById('holiday-canvas');
             const ctx = canvas.getContext('2d');
@@ -942,97 +946,140 @@
                 h = canvas.height = window.innerHeight;
             });
 
-            const snow = Array.from({ length: 85 }, () => ({
+            // Crystal 6-point snowflakes with realistic drift & depth
+            const snow = Array.from({ length: 78 }, () => ({
                 x: Math.random() * w,
                 y: Math.random() * h,
-                r: 1.5 + Math.random() * 3.8,
-                vy: 0.7 + Math.random() * 1.9,
-                vx: (Math.random() - 0.5) * 0.9,
+                r: 2.2 + Math.random() * 4.5,
+                vy: 0.55 + Math.random() * 1.45,
+                vx: (Math.random() - 0.5) * 0.75,
+                rot: Math.random() * Math.PI * 2,
+                vrot: (Math.random() - 0.5) * 0.025,
                 phase: Math.random() * Math.PI * 2
             }));
 
-            const treeLights = Array.from({ length: 58 }, (_, i) => ({
-                t: i / 58,
-                angle: i * 0.85,
-                color: ['#FDE68A', '#F43F5E', '#38BDF8', '#34D399', '#E879F9'][i % 5]
+            // Orbiting pink, bronze & warm champagne ornaments on the 3D tree
+            const treeLights = Array.from({ length: 66 }, (_, i) => ({
+                t: i / 66,
+                angle: i * 0.78,
+                color: ['#F8BBD0', '#E0A47B', '#FFE4EC', '#D49A6A', '#F48FB1'][i % 5]
             }));
 
             let time = 0;
+            function drawCrystalSnowflake(x, y, radius, angle) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(angle);
+                ctx.strokeStyle = 'rgba(255, 236, 244, 0.72)';
+                ctx.lineWidth = Math.max(0.9, radius * 0.24);
+                for (let i = 0; i < 6; i++) {
+                    ctx.rotate(Math.PI / 3);
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.lineTo(0, -radius);
+                    ctx.moveTo(0, -radius * 0.58);
+                    ctx.lineTo(-radius * 0.28, -radius * 0.82);
+                    ctx.moveTo(0, -radius * 0.58);
+                    ctx.lineTo(radius * 0.28, -radius * 0.82);
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+
             function draw() {
-                time += 0.016;
+                time += 0.015;
                 ctx.clearRect(0, 0, w, h);
 
-                // Holographic 3D Orbs
-                const g1 = ctx.createRadialGradient(w * 0.82, h * 0.24, 10, w * 0.82, h * 0.24, Math.min(w, h) * 0.45);
-                g1.addColorStop(0, canvasAccent + '44');
-                g1.addColorStop(0.55, 'rgba(168, 85, 247, 0.16)');
+                // Pink & Bronze luxury ambient glow behind content
+                const g1 = ctx.createRadialGradient(w * 0.82, h * 0.25, 12, w * 0.82, h * 0.25, Math.min(w, h) * 0.48);
+                g1.addColorStop(0, canvasAccent + '42');
+                g1.addColorStop(0.55, 'rgba(180, 105, 62, 0.18)');
                 g1.addColorStop(1, 'transparent');
                 ctx.fillStyle = g1;
                 ctx.fillRect(0, 0, w, h);
 
-                // Rotating 3D Hologram Rings
-                ctx.save();
-                ctx.translate(w * 0.18, h * 0.34);
-                ctx.rotate(Math.sin(time * 0.5) * 0.35);
-                ctx.strokeStyle = 'rgba(56, 189, 248, 0.32)';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.ellipse(0, 0, 125, 42 + Math.sin(time) * 14, 0, 0, Math.PI * 2);
-                ctx.stroke();
-                ctx.restore();
-
-                // 3D Animated Christmas Tree (right/center-back subtle)
+                // Realistic 3D Layered Christmas Tree (Pine-Emerald + Pink-Bronze Illumination)
                 const tx = w > 900 ? w * 0.82 : w * 0.5;
-                const ty = h * 0.62;
-                const treeH = Math.min(h * 0.52, 340);
+                const ty = h * 0.66;
+                const treeH = Math.min(h * 0.56, 370);
 
-                // Tree glow
-                const tg = ctx.createRadialGradient(tx, ty - treeH * 0.4, 8, tx, ty - treeH * 0.4, treeH * 0.72);
-                tg.addColorStop(0, 'rgba(52, 211, 153, 0.22)');
+                // Soft volumetric aura
+                const tg = ctx.createRadialGradient(tx, ty - treeH * 0.45, 10, tx, ty - treeH * 0.45, treeH * 0.78);
+                tg.addColorStop(0, 'rgba(244, 143, 177, 0.18)');
+                tg.addColorStop(0.6, 'rgba(180, 105, 62, 0.10)');
                 tg.addColorStop(1, 'transparent');
                 ctx.fillStyle = tg;
                 ctx.beginPath();
-                ctx.arc(tx, ty - treeH * 0.4, treeH * 0.72, 0, Math.PI * 2);
+                ctx.arc(tx, ty - treeH * 0.45, treeH * 0.78, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Layered 3D tiers
-                for (let tier = 0; tier < 4; tier++) {
-                    const topY = ty - treeH + tier * (treeH * 0.21);
-                    const botY = topY + treeH * 0.33;
-                    const halfW = (tier + 1) * (treeH * 0.115);
-                    ctx.fillStyle = `rgba(16, 185, 129, ${0.14 + tier * 0.04})`;
-                    ctx.strokeStyle = 'rgba(253, 230, 138, 0.32)';
-                    ctx.lineWidth = 1.2;
+                // Trunk with bronze shading
+                const trunkGrad = ctx.createLinearGradient(tx - 16, 0, tx + 16, 0);
+                trunkGrad.addColorStop(0, '#3B1E12');
+                trunkGrad.addColorStop(0.5, '#7C472A');
+                trunkGrad.addColorStop(1, '#29130B');
+                ctx.fillStyle = trunkGrad;
+                ctx.fillRect(tx - 15, ty - 18, 30, 44);
+
+                // Layered realistic pine boughs with snow-kissed edges
+                for (let tier = 0; tier < 5; tier++) {
+                    const topY = ty - treeH + tier * (treeH * 0.175);
+                    const botY = topY + treeH * 0.30;
+                    const halfW = (tier + 1) * (treeH * 0.095);
+
+                    const boughGrad = ctx.createLinearGradient(tx - halfW, topY, tx + halfW, botY);
+                    boughGrad.addColorStop(0, 'rgba(22, 66, 52, 0.42)');
+                    boughGrad.addColorStop(0.5, 'rgba(37, 94, 73, 0.34)');
+                    boughGrad.addColorStop(1, 'rgba(16, 45, 36, 0.46)');
+
+                    ctx.fillStyle = boughGrad;
                     ctx.beginPath();
                     ctx.moveTo(tx, topY);
-                    ctx.lineTo(tx + halfW, botY);
-                    ctx.lineTo(tx - halfW, botY);
+                    ctx.quadraticCurveTo(tx + halfW * 0.55, (topY + botY) * 0.55, tx + halfW, botY);
+                    ctx.quadraticCurveTo(tx, botY - 16, tx - halfW, botY);
+                    ctx.quadraticCurveTo(tx - halfW * 0.55, (topY + botY) * 0.55, tx, topY);
                     ctx.closePath();
                     ctx.fill();
+
+                    // Snow cap highlight along upper branches
+                    ctx.strokeStyle = 'rgba(255, 236, 244, 0.42)';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(tx, topY + 2);
+                    ctx.lineTo(tx + halfW * 0.72, botY - 10);
                     ctx.stroke();
                 }
 
-                // Ornaments & lights orbiting in 3D
+                // 3D orbiting ornaments & warm lights
                 treeLights.forEach((l) => {
-                    const y = ty - treeH + 22 + l.t * (treeH - 36);
+                    const y = ty - treeH + 24 + l.t * (treeH - 42);
                     const maxR = (l.t * treeH * 0.42) + 8;
-                    const x3d = Math.cos(l.angle + time * 1.4) * maxR;
-                    const zScale = 0.65 + 0.35 * Math.sin(l.angle + time * 1.4);
+                    const phaseAngle = l.angle + time * 1.15;
+                    const x3d = Math.cos(phaseAngle) * maxR;
+                    const depth = Math.sin(phaseAngle);
+                    const zScale = 0.62 + 0.38 * depth;
+
+                    ctx.save();
+                    ctx.globalAlpha = depth < -0.25 ? 0.35 : 0.96;
                     ctx.fillStyle = l.color;
+                    ctx.shadowColor = l.color;
+                    ctx.shadowBlur = 10 * zScale;
                     ctx.beginPath();
-                    ctx.arc(tx + x3d, y, 3.6 * zScale, 0, Math.PI * 2);
+                    ctx.arc(tx + x3d, y, 4.2 * zScale, 0, Math.PI * 2);
                     ctx.fill();
+                    ctx.restore();
                 });
 
-                // Star on top
-                const sy = ty - treeH - 8;
-                ctx.fillStyle = '#FDE68A';
-                ctx.shadowColor = '#FBBF24';
-                ctx.shadowBlur = 18;
+                // Glowing Bronze-Champagne Star on top
+                const sy = ty - treeH - 10;
+                ctx.save();
+                ctx.fillStyle = '#F3C6A5';
+                ctx.shadowColor = '#D49A6A';
+                ctx.shadowBlur = 22;
                 ctx.beginPath();
                 for (let i = 0; i < 10; i++) {
-                    const r = i % 2 === 0 ? 15 : 6;
-                    const a = (i * Math.PI) / 5 - Math.PI / 2 + time * 0.6;
+                    const r = i % 2 === 0 ? 16 : 6.5;
+                    const a = (i * Math.PI) / 5 - Math.PI / 2 + time * 0.45;
                     const px = tx + Math.cos(a) * r;
                     const py = sy + Math.sin(a) * r;
                     if (i === 0) ctx.moveTo(px, py);
@@ -1040,22 +1087,20 @@
                 }
                 ctx.closePath();
                 ctx.fill();
-                ctx.shadowBlur = 0;
+                ctx.restore();
 
-                // Continuous Snowflakes
+                // Realistic crystal snowflakes
                 snow.forEach((s) => {
                     s.y += s.vy;
-                    s.x += s.vx + Math.sin(time + s.phase) * 0.4;
-                    if (s.y > h + 10) {
-                        s.y = -10;
+                    s.x += s.vx + Math.sin(time + s.phase) * 0.45;
+                    s.rot += s.vrot;
+                    if (s.y > h + 16) {
+                        s.y = -16;
                         s.x = Math.random() * w;
                     }
-                    if (s.x > w + 10) s.x = -10;
-                    if (s.x < -10) s.x = w + 10;
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-                    ctx.beginPath();
-                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-                    ctx.fill();
+                    if (s.x > w + 16) s.x = -16;
+                    if (s.x < -16) s.x = w + 16;
+                    drawCrystalSnowflake(s.x, s.y, s.r, s.rot);
                 });
 
                 requestAnimationFrame(draw);
@@ -1096,7 +1141,7 @@
             root.style.setProperty('--theme-accent-deep', p.theme.deep);
             root.style.setProperty('--theme-soft', p.theme.soft);
             root.style.setProperty('--theme-glow', p.theme.glow);
-            root.style.setProperty('--theme-gold', p.theme.gold);
+            root.style.setProperty('--theme-bronze', p.theme.bronze);
 
             document.querySelectorAll('[data-product-card]').forEach(card => {
                 card.classList.toggle('active-product', Number(card.dataset.productCard) === productId);
@@ -1114,8 +1159,8 @@
 
         function priceMarkup(p, large = false) {
             return `
-                <span class="${large ? 'text-xl' : 'text-base'} font-extrabold text-amber-300">${formatPriceK(p.priceK)}</span>
-                <span class="${large ? 'text-sm' : 'text-xs'} text-slate-400 line-through">${formatPriceK(p.oldPriceK)}</span>
+                <span class="${large ? 'text-xl' : 'text-base'} font-black text-amber-300">${formatPriceK(p.priceK)}</span>
+                <span class="${large ? 'text-sm' : 'text-xs'} text-pink-200/55 font-bold line-through">${formatPriceK(p.oldPriceK)}</span>
             `;
         }
 
@@ -1126,38 +1171,38 @@
             grid.innerHTML = filtered.map(p => `
                 <article data-product-card="${p.id}" onclick="applyProductTheme(${p.id})" class="lune-card ${activeProductId === p.id ? 'active-product' : ''} rounded-3xl p-4 flex flex-col cursor-pointer group">
                     <div class="relative aspect-square rounded-2xl bg-gradient-to-tr ${p.bg} mb-4 overflow-hidden" ondblclick="openProductModal(${p.id})">
-                        <span class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full bg-slate-950/85 border border-amber-300/40 text-amber-300 text-[11px] font-bold shadow-sm">${p.badge}</span>
+                        <span class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full bg-[#220B17]/90 border border-amber-400/45 text-amber-300 text-[11px] font-black shadow-sm">${p.badge}</span>
                         <img
                             src="${p.image}"
                             alt="${p.name}"
                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                            onerror="this.onerror=null; this.src='https://placehold.co/700x700/1E1B4B/FDE68A?text=Lune';"
+                            onerror="this.onerror=null; this.src='https://placehold.co/700x700/3A1527/F8BBD0?text=Lune';"
                         />
                     </div>
                     <div class="flex-1 flex flex-col">
-                        <span dir="ltr" class="text-[11px] text-amber-300 font-semibold text-right mb-0.5">${p.brandSub}</span>
-                        <h3 class="font-bold text-white text-base mb-1.5 group-hover:text-amber-300 transition-colors">${p.name}</h3>
-                        <p class="text-xs text-slate-300 mb-2">${p.desc}</p>
+                        <span dir="ltr" class="text-[11px] text-amber-300 font-black text-right mb-0.5">${p.brandSub}</span>
+                        <h3 class="font-black text-white text-base mb-1.5 group-hover:text-amber-300 transition-colors">${p.name}</h3>
+                        <p class="text-xs text-pink-100/90 font-bold mb-2">${p.desc}</p>
                         ${p.usageSummary ? `
-                            <div class="bg-slate-900/80 border border-amber-300/30 rounded-xl p-2.5 mb-3 text-[11px] text-slate-200 leading-relaxed">
-                                <strong class="text-amber-300">خوێندنەوە و بەکارهێنان:</strong> ${p.usageSummary}
-                                <button type="button" onclick="event.stopPropagation(); openProductModal(${p.id})" class="text-amber-300 font-bold underline mr-1">وردەکاری زیاتر</button>
+                            <div class="bg-[#240D18]/85 border border-amber-400/35 rounded-xl p-2.5 mb-3 text-[11px] text-pink-50 font-bold leading-relaxed">
+                                <strong class="text-amber-300 font-black">خوێندنەوە و بەکارهێنان:</strong> ${p.usageSummary}
+                                <button type="button" onclick="event.stopPropagation(); openProductModal(${p.id})" class="text-amber-300 font-black underline mr-1">وردەکاری زیاتر</button>
                             </div>
                         ` : ''}
                         <div class="mt-auto">
                             <div class="flex items-center justify-between mb-4">
                                 <div class="flex items-center gap-2">${priceMarkup(p, false)}</div>
-                                <div class="flex items-center gap-0.5 text-amber-400 text-xs font-bold">
+                                <div class="flex items-center gap-0.5 text-amber-400 text-xs font-black">
                                     <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
-                                    <span class="text-slate-200">${p.rating}</span>
+                                    <span class="text-pink-100">${p.rating}</span>
                                 </div>
                             </div>
                             <div class="flex gap-2">
-                                <button onclick="event.stopPropagation(); applyProductTheme(${p.id}); addToCart(${p.id})" class="flex-1 gradient-btn text-white text-xs font-bold py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5">
+                                <button onclick="event.stopPropagation(); applyProductTheme(${p.id}); addToCart(${p.id})" class="flex-1 gradient-btn text-white text-xs font-black py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5">
                                     <i data-lucide="plus" class="w-4 h-4"></i>
                                     <span>زیادکردن بۆ سەبەتە</span>
                                 </button>
-                                <button onclick="event.stopPropagation(); applyProductTheme(${p.id}); openProductModal(${p.id})" class="p-2.5 rounded-xl bg-white/15 text-amber-300 hover:bg-white/25 transition-colors" aria-label="وردەکاری">
+                                <button onclick="event.stopPropagation(); applyProductTheme(${p.id}); openProductModal(${p.id})" class="p-2.5 rounded-xl bg-pink-200/15 text-amber-300 hover:bg-pink-200/25 transition-colors" aria-label="وردەکاری">
                                     <i data-lucide="eye" class="w-4 h-4"></i>
                                 </button>
                             </div>
@@ -1173,10 +1218,10 @@
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.cat-btn').forEach(b => {
                     b.classList.remove('gradient-btn', 'text-white', 'shadow-md');
-                    b.classList.add('bg-white/10', 'text-white', 'border', 'border-white/25');
+                    b.classList.add('bg-pink-200/10', 'text-pink-100', 'border', 'border-amber-400/35');
                 });
                 btn.classList.add('gradient-btn', 'text-white', 'shadow-md');
-                btn.classList.remove('bg-white/10', 'text-white', 'border', 'border-white/25');
+                btn.classList.remove('bg-pink-200/10', 'text-pink-100', 'border', 'border-amber-400/35');
                 renderProducts(btn.dataset.cat);
             });
         });
@@ -1199,7 +1244,7 @@
                 cart.push({ ...product, qty: 1 });
             }
             updateCartUI();
-            showToast(`"${product.name}" زیادکرا و ڕەنگی 3D گۆڕا!`);
+            showToast(`"${product.name}" زیادکرا و تۆنی پەمەیی-برۆنزی گۆڕا!`);
         }
 
         function changeQty(productId, delta) {
@@ -1236,27 +1281,27 @@
 
             if (cart.length === 0) {
                 container.innerHTML = `
-                    <div class="text-center py-12 text-slate-400">
-                        <i data-lucide="shopping-bag" class="w-12 h-12 mx-auto mb-3 opacity-40"></i>
-                        <p class="text-sm font-medium">سەبەتەکەت بەتاڵە!</p>
+                    <div class="text-center py-12 text-pink-200/60">
+                        <i data-lucide="shopping-bag" class="w-12 h-12 mx-auto mb-3 opacity-45"></i>
+                        <p class="text-sm font-black">سەبەتەکەت بەتاڵە!</p>
                     </div>
                 `;
             } else {
                 container.innerHTML = cart.map(item => `
-                    <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-900 border border-white/15">
-                        <div class="w-14 h-14 rounded-xl bg-slate-800 overflow-hidden shrink-0 border border-white/15">
-                            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/150x150/1E1B4B/FDE68A?text=Lune';" />
+                    <div class="flex items-center gap-3 p-3 rounded-2xl bg-[#2B0E1D] border border-amber-400/25">
+                        <div class="w-14 h-14 rounded-xl bg-[#180710] overflow-hidden shrink-0 border border-amber-400/25">
+                            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/150x150/3A1527/F8BBD0?text=Lune';" />
                         </div>
                         <div class="flex-1 min-w-0">
-                            <h4 class="font-bold text-white text-sm truncate">${item.name}</h4>
-                            <span class="text-xs font-bold text-amber-300">${formatPriceK(item.priceK)}</span>
+                            <h4 class="font-black text-white text-sm truncate">${item.name}</h4>
+                            <span class="text-xs font-black text-amber-300">${formatPriceK(item.priceK)}</span>
                         </div>
-                        <div class="flex items-center gap-1.5 bg-slate-950 rounded-xl px-2 py-1 border border-white/15">
-                            <button onclick="changeQty(${item.id}, 1)" class="text-amber-300 font-bold px-1">+</button>
-                            <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
-                            <button onclick="changeQty(${item.id}, -1)" class="text-amber-300 font-bold px-1">-</button>
+                        <div class="flex items-center gap-1.5 bg-[#180710] rounded-xl px-2 py-1 border border-amber-400/25">
+                            <button onclick="changeQty(${item.id}, 1)" class="text-amber-300 font-black px-1">+</button>
+                            <span class="text-xs font-black w-4 text-center">${item.qty}</span>
+                            <button onclick="changeQty(${item.id}, -1)" class="text-amber-300 font-black px-1">-</button>
                         </div>
-                        <button onclick="removeFromCart(${item.id})" class="text-slate-400 hover:text-rose-400 p-1">
+                        <button onclick="removeFromCart(${item.id})" class="text-pink-200/70 hover:text-amber-300 p-1">
                             <i data-lucide="trash-2" class="w-4 h-4"></i>
                         </button>
                     </div>
@@ -1401,28 +1446,28 @@
             if (!p) return;
 
             const usageSection = Array.isArray(p.usageSteps) ? `
-                <div class="bg-slate-900 rounded-2xl p-4 mb-5 border border-amber-300/30 text-right">
-                    <h4 class="text-sm font-extrabold text-amber-300 mb-2.5">ڕێنمایی زانستی و وردی بەکارهێنان:</h4>
-                    <ol class="list-decimal pr-5 space-y-2 text-xs text-slate-200 leading-relaxed">
+                <div class="bg-[#2B0E1D] rounded-2xl p-4 mb-5 border border-amber-400/35 text-right">
+                    <h4 class="text-sm font-black text-amber-300 mb-2.5">ڕێنمایی زانستی و وردی بەکارهێنان:</h4>
+                    <ol class="list-decimal pr-5 space-y-2 text-xs text-pink-50 font-bold leading-relaxed">
                         ${p.usageSteps.map(step => `<li>${step}</li>`).join('')}
                     </ol>
-                    ${p.educationalNote ? `<p class="mt-3 pt-2.5 border-t border-white/10 text-[11px] text-slate-300 leading-relaxed"><strong>تێبینی پەروەردەیی:</strong> ${p.educationalNote}</p>` : ''}
+                    ${p.educationalNote ? `<p class="mt-3 pt-2.5 border-t border-pink-200/15 text-[11px] text-pink-100 font-bold leading-relaxed"><strong>تێبینی پەروەردەیی:</strong> ${p.educationalNote}</p>` : ''}
                 </div>
             ` : '';
 
             document.getElementById('product-modal-content').innerHTML = `
                 <div class="h-60 rounded-2xl bg-gradient-to-tr ${p.bg} overflow-hidden mb-5">
-                    <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/700x500/1E1B4B/FDE68A?text=Lune';" />
+                    <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/700x500/3A1527/F8BBD0?text=Lune';" />
                 </div>
-                <span dir="ltr" class="text-xs text-amber-300 font-bold block mb-1">${p.brandSub}</span>
-                <h3 class="text-2xl font-extrabold text-white mb-2">${p.name}</h3>
-                <p class="text-sm text-slate-200 leading-relaxed mb-4">${p.desc}</p>
+                <span dir="ltr" class="text-xs text-amber-300 font-black block mb-1">${p.brandSub}</span>
+                <h3 class="text-2xl font-black text-white mb-2">${p.name}</h3>
+                <p class="text-sm text-pink-100 font-bold leading-relaxed mb-4">${p.desc}</p>
                 ${usageSection}
-                <div class="flex items-center justify-between mb-6 p-3.5 rounded-2xl bg-slate-900">
-                    <span class="text-sm font-bold text-slate-200">نرخی داشکاندن:</span>
+                <div class="flex items-center justify-between mb-6 p-3.5 rounded-2xl bg-[#2B0E1D]">
+                    <span class="text-sm font-black text-pink-100">نرخی داشکاندن:</span>
                     <div class="flex items-center gap-2">${priceMarkup(p, true)}</div>
                 </div>
-                <button onclick="addToCart(${p.id}); closeProductModal();" class="w-full gradient-btn text-white font-bold py-3.5 rounded-2xl shadow-md">
+                <button onclick="addToCart(${p.id}); closeProductModal();" class="w-full gradient-btn text-white font-black py-3.5 rounded-2xl shadow-md">
                     زیادکردن بۆ سەبەتەی کڕین
                 </button>
             `;
@@ -1437,11 +1482,11 @@
             btn.addEventListener('click', () => {
                 selectedSkin = btn.dataset.value;
                 document.querySelectorAll('.quiz-skin-btn').forEach(b => {
-                    b.classList.remove('border-2', 'border-amber-300', 'bg-amber-400/20', 'text-white', 'font-bold');
-                    b.classList.add('border', 'border-white/25', 'bg-white/10', 'text-slate-200', 'font-medium');
+                    b.classList.remove('border-2', 'border-amber-300', 'bg-amber-500/20', 'text-white', 'font-black');
+                    b.classList.add('border', 'border-amber-400/30', 'bg-pink-200/10', 'text-pink-100', 'font-extrabold');
                 });
-                btn.classList.add('border-2', 'border-amber-300', 'bg-amber-400/20', 'text-white', 'font-bold');
-                btn.classList.remove('border', 'border-white/25', 'bg-white/10', 'text-slate-200', 'font-medium');
+                btn.classList.add('border-2', 'border-amber-300', 'bg-amber-500/20', 'text-white', 'font-black');
+                btn.classList.remove('border', 'border-amber-400/30', 'bg-pink-200/10', 'text-pink-100', 'font-extrabold');
             });
         });
 
@@ -1449,11 +1494,11 @@
             btn.addEventListener('click', () => {
                 selectedGoal = btn.dataset.value;
                 document.querySelectorAll('.quiz-goal-btn').forEach(b => {
-                    b.classList.remove('border-2', 'border-amber-300', 'bg-amber-400/20', 'text-white', 'font-bold');
-                    b.classList.add('border', 'border-white/25', 'bg-white/10', 'text-slate-200', 'font-medium');
+                    b.classList.remove('border-2', 'border-amber-300', 'bg-amber-500/20', 'text-white', 'font-black');
+                    b.classList.add('border', 'border-amber-400/30', 'bg-pink-200/10', 'text-pink-100', 'font-extrabold');
                 });
-                btn.classList.add('border-2', 'border-amber-300', 'bg-amber-400/20', 'text-white', 'font-bold');
-                btn.classList.remove('border', 'border-white/25', 'bg-white/10', 'text-slate-200', 'font-medium');
+                btn.classList.add('border-2', 'border-amber-300', 'bg-amber-500/20', 'text-white', 'font-black');
+                btn.classList.remove('border', 'border-amber-400/30', 'bg-pink-200/10', 'text-pink-100', 'font-extrabold');
             });
         });
 
@@ -1465,15 +1510,15 @@
             resBox.classList.remove('hidden');
             resBox.innerHTML = `
                 <div class="flex flex-col sm:flex-row items-center gap-5">
-                    <div class="w-20 h-20 rounded-2xl bg-slate-800 overflow-hidden shrink-0 border border-amber-300/40">
-                        <img src="${recommended.image}" alt="${recommended.name}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/200x200/1E1B4B/FDE68A?text=Lune';" />
+                    <div class="w-20 h-20 rounded-2xl bg-[#180710] overflow-hidden shrink-0 border border-amber-400/45">
+                        <img src="${recommended.image}" alt="${recommended.name}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/200x200/3A1527/F8BBD0?text=Lune';" />
                     </div>
                     <div class="flex-1 text-center sm:text-right">
-                        <span class="text-xs font-bold text-amber-300 block mb-1">باشترین پێشنیاری Lune بۆ تۆ:</span>
-                        <h4 class="text-lg font-extrabold text-white">${recommended.name}</h4>
-                        <p class="text-xs text-slate-300 mt-1">${recommended.desc}</p>
+                        <span class="text-xs font-black text-amber-300 block mb-1">باشترین پێشنیاری Lune بۆ تۆ:</span>
+                        <h4 class="text-lg font-black text-white">${recommended.name}</h4>
+                        <p class="text-xs text-pink-100/90 font-bold mt-1">${recommended.desc}</p>
                     </div>
-                    <button onclick="addToCart(${recommended.id})" class="gradient-btn text-white text-xs font-bold px-5 py-3 rounded-xl shrink-0">
+                    <button onclick="addToCart(${recommended.id})" class="gradient-btn text-white text-xs font-black px-5 py-3 rounded-xl shrink-0">
                         زیادکردن بۆ سەبەتە (${formatPriceK(recommended.priceK)})
                     </button>
                 </div>
@@ -1484,12 +1529,12 @@
         function openTutorialModal(idx) {
             const tut = tutorials[idx];
             document.getElementById('tutorial-modal-content').innerHTML = `
-                <h3 class="text-xl font-extrabold text-amber-300 mb-5">${tut.title}</h3>
+                <h3 class="text-xl font-black text-amber-300 mb-5">${tut.title}</h3>
                 <ol class="space-y-4">
                     ${tut.steps.map((s, i) => `
-                        <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-900 border border-white/10">
-                            <span class="w-7 h-7 rounded-full gradient-btn text-white text-xs font-bold flex items-center justify-center shrink-0">${i + 1}</span>
-                            <p class="text-sm text-slate-200 leading-relaxed">${s}</p>
+                        <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-[#2B0E1D] border border-amber-400/25">
+                            <span class="w-7 h-7 rounded-full gradient-btn text-white text-xs font-black flex items-center justify-center shrink-0">${i + 1}</span>
+                            <p class="text-sm text-pink-50 font-bold leading-relaxed">${s}</p>
                         </li>
                     `).join('')}
                 </ol>
