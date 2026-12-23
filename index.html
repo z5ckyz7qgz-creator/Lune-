@@ -41,38 +41,162 @@
         }
     </script>
     <style>
+        :root {
+            --theme-accent: #DB2777;
+            --theme-accent-deep: #BE185D;
+            --theme-soft: #FCE7F3;
+            --theme-glow: rgba(219, 39, 119, 0.28);
+        }
+
         body {
-            background-color: #FDF2F8;
+            background: linear-gradient(135deg, #FDF2F8 0%, #F5F3FF 45%, #ECFEFF 100%);
             color: #374151;
             font-family: 'Vazirmatn', sans-serif;
             overflow-x: hidden;
+            position: relative;
         }
+
+        /* Bold + Holographic Text Selection */
+        ::selection {
+            background: linear-gradient(120deg, #F472B6, #C084FC, #67E8F9);
+            color: #111827;
+            font-weight: 800;
+        }
+        ::-moz-selection {
+            background: linear-gradient(120deg, #F472B6, #C084FC, #67E8F9);
+            color: #111827;
+            font-weight: 800;
+        }
+
+        /* 3D & Holographic Animated Background Layer */
+        .holo-bg-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            perspective: 1100px;
+        }
+
+        .holo-orb {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(42px);
+            opacity: 0.55;
+            animation: float3D 14s ease-in-out infinite alternate;
+        }
+        .holo-orb-1 {
+            width: 360px;
+            height: 360px;
+            top: -60px;
+            right: -60px;
+            background: radial-gradient(circle at 30% 30%, #F9A8D4, #C084FC, transparent 72%);
+        }
+        .holo-orb-2 {
+            width: 420px;
+            height: 420px;
+            bottom: -100px;
+            left: -80px;
+            background: radial-gradient(circle at 70% 70%, #67E8F9, #FBCFE8, transparent 72%);
+            animation-delay: -5s;
+        }
+        .holo-ring {
+            position: absolute;
+            top: 22%;
+            left: 12%;
+            width: 240px;
+            height: 240px;
+            border-radius: 42% 58% 63% 37% / 44% 36% 64% 56%;
+            border: 2px solid rgba(255, 255, 255, 0.75);
+            background: linear-gradient(135deg, rgba(244, 114, 182, 0.16), rgba(167, 139, 250, 0.14), rgba(103, 232, 249, 0.18));
+            box-shadow: inset 0 0 32px rgba(255, 255, 255, 0.65), 0 20px 50px rgba(190, 24, 93, 0.12);
+            transform-style: preserve-3d;
+            animation: holoSpin 18s linear infinite;
+        }
+        .holo-prism {
+            position: absolute;
+            bottom: 18%;
+            right: 10%;
+            width: 170px;
+            height: 170px;
+            border-radius: 32px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.45), rgba(251, 207, 232, 0.18), rgba(196, 181, 253, 0.25));
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(6px);
+            animation: prismFloat 11s ease-in-out infinite;
+        }
+
+        @keyframes float3D {
+            0% { transform: translate3d(0, 0, 0) scale(1); }
+            100% { transform: translate3d(28px, -34px, 60px) scale(1.12); }
+        }
+        @keyframes holoSpin {
+            0% { transform: rotateX(22deg) rotateY(0deg) rotateZ(0deg); }
+            50% { transform: rotateX(55deg) rotateY(180deg) rotateZ(12deg); }
+            100% { transform: rotateX(22deg) rotateY(360deg) rotateZ(0deg); }
+        }
+        @keyframes prismFloat {
+            0%, 100% { transform: translateY(0) rotate(12deg); }
+            50% { transform: translateY(-28px) rotate(28deg); }
+        }
+
+        /* Subtle Holiday Snowflakes */
+        .snow-dot {
+            position: fixed;
+            top: -12px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+            pointer-events: none;
+            z-index: 2;
+            animation: snowFall linear infinite;
+        }
+        @keyframes snowFall {
+            0% { transform: translateY(-12px) translateX(0); opacity: 0; }
+            15% { opacity: 0.9; }
+            85% { opacity: 0.85; }
+            100% { transform: translateY(105vh) translateX(26px); opacity: 0; }
+        }
+
         .glass-header {
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-bottom: 1px solid rgba(232, 180, 184, 0.45);
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(232, 180, 184, 0.5);
         }
         .lune-card {
-            background: #FFFFFF;
-            border: 1px solid rgba(232, 180, 184, 0.4);
-            box-shadow: 0 10px 30px -15px rgba(190, 24, 93, 0.12);
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(232, 180, 184, 0.45);
+            box-shadow: 0 12px 32px -15px var(--theme-glow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
         }
         .lune-card:hover {
-            box-shadow: 0 20px 40px -15px rgba(190, 24, 93, 0.22);
-            border-color: rgba(219, 39, 119, 0.35);
+            transform: translateY(-4px);
+            box-shadow: 0 22px 44px -14px var(--theme-glow);
+            border-color: var(--theme-accent);
+        }
+        .lune-card.active-product {
+            border: 2px solid var(--theme-accent);
+            box-shadow: 0 0 0 4px var(--theme-soft), 0 24px 48px -12px var(--theme-glow);
         }
         .gradient-btn {
-            background: linear-gradient(135deg, #DB2777 0%, #BE185D 100%);
+            background: linear-gradient(135deg, var(--theme-accent) 0%, var(--theme-accent-deep) 100%);
         }
         .gradient-btn:hover {
-            background: linear-gradient(135deg, #BE185D 0%, #9D174D 100%);
+            filter: brightness(0.94);
         }
         .rose-gold-badge {
-            background: linear-gradient(135deg, #E8B4B8 0%, #D4A373 100%);
+            background: linear-gradient(135deg, #E8B4B8 0%, #D4A373 55%, #A78BFA 100%);
         }
         .hero-bg {
-            background: radial-gradient(circle at 80% 20%, rgba(252, 231, 243, 0.9) 0%, rgba(253, 242, 248, 1) 45%, rgba(255, 255, 255, 0.95) 100%);
+            background: radial-gradient(circle at 80% 20%, var(--theme-soft) 0%, rgba(253, 242, 248, 0.72) 48%, rgba(255, 255, 255, 0.65) 100%);
+        }
+        .holo-shimmer {
+            background: linear-gradient(90deg, var(--theme-accent-deep), #9333EA, #0891B2, var(--theme-accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
         ::-webkit-scrollbar {
             width: 8px;
@@ -85,11 +209,22 @@
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #DB2777;
+            background: var(--theme-accent);
         }
     </style>
 </head>
-<body class="antialiased selection:bg-rose-dusty selection:text-white">
+<body class="antialiased">
+
+    <!-- 3D & Holographic Animated Background -->
+    <div class="holo-bg-layer" aria-hidden="true">
+        <div class="holo-orb holo-orb-1"></div>
+        <div class="holo-orb holo-orb-2"></div>
+        <div class="holo-ring"></div>
+        <div class="holo-prism"></div>
+    </div>
+
+    <!-- Holiday Snow Container -->
+    <div id="snow-layer" aria-hidden="true"></div>
 
     <!-- Sticky Header / Navbar -->
     <header class="fixed top-0 left-0 right-0 z-40 glass-header transition-all">
@@ -101,7 +236,7 @@
                     </div>
                     <div dir="ltr" class="text-left">
                         <span class="font-serif text-2xl sm:text-3xl font-bold tracking-wide text-rose-deep block leading-none">Lune</span>
-                        <span class="text-[9px] uppercase tracking-[0.2em] text-rose-gold font-semibold">London Beauty</span>
+                        <span class="text-[9px] uppercase tracking-[0.2em] text-rose-gold font-semibold">Holiday &amp; Holo</span>
                     </div>
                 </a>
 
@@ -117,7 +252,7 @@
                 <div class="flex items-center gap-3">
                     <button id="cart-toggle-btn" onclick="toggleCart()" class="relative p-2.5 rounded-full bg-blush-100 hover:bg-blush-200 text-rose-deep transition-colors" aria-label="سەبەتەی کڕین">
                         <i data-lucide="shopping-bag" class="w-5 h-5"></i>
-                        <span id="cart-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rose-dusty text-white text-[11px] font-bold flex items-center justify-center shadow-sm">0</span>
+                        <span id="cart-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full gradient-btn text-white text-[11px] font-bold flex items-center justify-center shadow-sm">0</span>
                     </button>
                     <button id="mobile-menu-btn" class="lg:hidden p-2.5 rounded-full bg-blush-100 text-charcoal hover:text-rose-deep transition-colors" aria-label="مێنۆ">
                         <i data-lucide="menu" class="w-5 h-5"></i>
@@ -137,32 +272,29 @@
     </header>
 
     <!-- Hero Section -->
-    <section id="home" class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 hero-bg overflow-hidden">
-        <div class="absolute top-16 left-10 w-72 h-72 bg-blush-200/50 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute bottom-10 right-10 w-80 h-80 bg-rose-muted/30 rounded-full blur-3xl pointer-events-none"></div>
-
+    <section id="home" class="relative z-10 pt-28 pb-16 lg:pt-36 lg:pb-24 hero-bg overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid lg:grid-cols-12 gap-10 items-center">
                 <div class="lg:col-span-7 text-center lg:text-right">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-rose-muted/60 text-rose-deep text-xs sm:text-sm font-medium shadow-sm mb-6">
-                        <i data-lucide="crown" class="w-4 h-4 text-rose-gold"></i>
-                        <span>کوالیتی ستانداردی بەریتانی • <span dir="ltr" class="font-serif font-bold">Lune</span></span>
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-rose-muted/60 text-rose-deep text-xs sm:text-sm font-bold shadow-sm mb-6">
+                        <i data-lucide="snowflake" class="w-4 h-4 text-sky-500"></i>
+                        <span>کۆلێکشنی سەری ساڵ و کریسمس • <span dir="ltr" class="font-serif font-bold">Lune</span></span>
                     </div>
 
                     <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-800 leading-tight mb-6">
-                        جوانییەکی <span class="text-transparent bg-clip-text bg-gradient-to-l from-rose-dusty to-rose-gold">شاھانە و ناسک</span> بۆ پێست و قژت
+                        جوانییەکی <span class="holo-shimmer">هۆلۆگرامی و ناسک</span> بۆ شەوانی سەری ساڵ
                     </h1>
 
                     <p class="text-base sm:text-lg text-gray-600 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
-                        لەگەڵ بڕاندی <span dir="ltr" class="font-serif font-bold text-rose-deep">Lune</span>، بەرهەمە ئەسڵییەکانی مکیاج، چاودێری پێست، شامپۆ و ئامێرەکانی جوانکاری بە کوالیتی بەرزی بەریتانی و تایبەت بە ناسکی خانمان بەدەستبهێنە.
+                        لەگەڵ بڕاندی <span dir="ltr" class="font-serif font-bold text-rose-deep">Lune</span>، بەرهەمە ئەسڵییەکانی مکیاج، چاودێری پێست، شامپۆ و ئامێرەکانی جوانکاری بە ستایلی کریسمس و کوالیتی بەریتانی تاقی بکەرەوە.
                     </p>
 
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                        <a href="#products" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 gradient-btn text-white font-bold px-8 py-4 rounded-full shadow-lg shadow-rose-dusty/25 hover:-translate-y-0.5 transition-all">
+                        <a href="#products" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 gradient-btn text-white font-bold px-8 py-4 rounded-full shadow-lg hover:-translate-y-0.5 transition-all">
                             <i data-lucide="shopping-bag" class="w-5 h-5"></i>
                             <span>کڕینی ئێستا</span>
                         </a>
-                        <a href="#skin-test" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-blush-100 text-rose-deep font-bold px-8 py-4 rounded-full border border-rose-muted transition-all">
+                        <a href="#skin-test" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/90 hover:bg-blush-100 text-rose-deep font-bold px-8 py-4 rounded-full border border-rose-muted transition-all">
                             <i data-lucide="sparkles" class="w-5 h-5 text-rose-gold"></i>
                             <span>تێستی پێست بکە</span>
                         </a>
@@ -175,13 +307,13 @@
                             <div class="w-full aspect-square mx-auto mb-5 rounded-[2rem] overflow-hidden border-4 border-white shadow-inner bg-blush-100">
                                 <img
                                     src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80"
-                                    alt="Lune London Beauty Collection"
+                                    alt="Lune Holiday Beauty Collection"
                                     class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                                    onerror="this.onerror=null; this.src='https://placehold.co/800x800/FCE7F3/BE185D?text=Lune+Beauty';"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/800x800/FCE7F3/BE185D?text=Lune+Holiday';"
                                 />
                             </div>
-                            <span dir="ltr" class="font-serif text-3xl font-bold text-rose-deep block mb-1">Lune Elixir</span>
-                            <p class="text-sm text-gray-500 mb-4">سێرۆمی زێڕینی ڕۆشنکەرەوەی پێست</p>
+                            <span dir="ltr" class="font-serif text-3xl font-bold text-rose-deep block mb-1">Lune Holiday</span>
+                            <p class="text-sm text-gray-500 mb-4">پاکێجی درەوشاوەی سەری ساڵ</p>
                             <div class="flex items-center justify-center gap-1 text-amber-400 mb-4">
                                 <i data-lucide="star" class="w-4 h-4 fill-current"></i>
                                 <i data-lucide="star" class="w-4 h-4 fill-current"></i>
@@ -191,7 +323,7 @@
                                 <span class="text-xs text-gray-500 mr-1">(٤.٩)</span>
                             </div>
                             <div class="inline-block px-4 py-1.5 rounded-full bg-blush-100 text-rose-deep text-xs font-bold">
-                                بەرهەمی هەرە فرۆشراوی مانگ
+                                🎄 ئۆفەری تایبەتی کریسمس
                             </div>
                         </div>
                     </div>
@@ -201,7 +333,7 @@
     </section>
 
     <!-- Special Discounts & Flash Sale Banner -->
-    <section id="discounts" class="py-12 bg-gradient-to-l from-rose-deep via-rose-dusty to-pink-500 text-white overflow-hidden">
+    <section id="discounts" class="relative z-10 py-12 bg-gradient-to-l from-rose-deep via-purple-700 to-cyan-700 text-white overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
                 <div class="hidden xl:block w-36 h-36 rounded-3xl overflow-hidden border-2 border-white/40 shadow-xl shrink-0">
@@ -215,28 +347,28 @@
 
                 <div class="text-center lg:text-right">
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-3">
-                        <i data-lucide="flame" class="w-4 h-4"></i>
-                        <span>ئۆفەری کاتی • داشکاندن تا ٤٠٪</span>
+                        <i data-lucide="gift" class="w-4 h-4"></i>
+                        <span>ئۆفەری سەری ساڵ • داشکاندن تا ٤٠٪</span>
                     </span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">پاکێجە تایبەتەکانی جوانکاری <span dir="ltr" class="font-serif">Lune</span></h2>
-                    <p class="text-pink-100 text-sm sm:text-base">بە دەستگەیشتنی سنووردار! پاکێجی مکیاج و چاودێری پێست بە نرخی تایبەت.</p>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">پاکێجە هۆلۆگرامییەکانی <span dir="ltr" class="font-serif">Lune</span></h2>
+                    <p class="text-pink-100 text-sm sm:text-base">کلیک لە هەر بەرهەمێک بکە تا ڕەنگی وێبسایتەکە لەگەڵ بەرهەمەکە بگۆڕێت!</p>
                 </div>
 
                 <div class="flex items-center gap-3 sm:gap-4" dir="ltr">
                     <div class="bg-white/15 backdrop-blur-md rounded-2xl px-4 py-3 text-center min-w-[70px]">
-                        <span id="timer-days" class="block text-2xl sm:text-3xl font-extrabold">02</span>
+                        <span id="timer-days" class="block text-2xl sm:text-3xl font-extrabold">08</span>
                         <span class="text-[11px] text-pink-100">ڕۆژ</span>
                     </div>
                     <div class="bg-white/15 backdrop-blur-md rounded-2xl px-4 py-3 text-center min-w-[70px]">
-                        <span id="timer-hours" class="block text-2xl sm:text-3xl font-extrabold">14</span>
+                        <span id="timer-hours" class="block text-2xl sm:text-3xl font-extrabold">16</span>
                         <span class="text-[11px] text-pink-100">کاتژمێر</span>
                     </div>
                     <div class="bg-white/15 backdrop-blur-md rounded-2xl px-4 py-3 text-center min-w-[70px]">
-                        <span id="timer-mins" class="block text-2xl sm:text-3xl font-extrabold">35</span>
+                        <span id="timer-mins" class="block text-2xl sm:text-3xl font-extrabold">13</span>
                         <span class="text-[11px] text-pink-100">خولەک</span>
                     </div>
                     <div class="bg-white/15 backdrop-blur-md rounded-2xl px-4 py-3 text-center min-w-[70px]">
-                        <span id="timer-secs" class="block text-2xl sm:text-3xl font-extrabold">50</span>
+                        <span id="timer-secs" class="block text-2xl sm:text-3xl font-extrabold">45</span>
                         <span class="text-[11px] text-pink-100">چرکە</span>
                     </div>
                 </div>
@@ -249,12 +381,12 @@
     </section>
 
     <!-- Products Catalog Section -->
-    <section id="products" class="py-20">
+    <section id="products" class="relative z-10 py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="text-rose-dusty font-semibold text-sm block mb-2">کۆلێکشنی تایبەت</span>
+                <span class="text-rose-dusty font-semibold text-sm block mb-2">کۆلێکشنی کارلێکەر</span>
                 <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-800 mb-3">بەرهەمەکانی <span dir="ltr" class="font-serif text-rose-deep">Lune</span></h2>
-                <p class="text-gray-500 text-sm sm:text-base">هەموو بەرهەمەکان بە ستانداردی بەریتانی دروستکراون و تاقیکراونەتەوە بۆ پێست و قژی تۆ.</p>
+                <p class="text-gray-500 text-sm sm:text-base">هەموو بەرهەمەکان بە ستانداردی بەریتانی دروستکراون؛ لە کاتی کلیکدا ڕەنگی تایبەتی بەرهەمەکە چالاک دەبێت.</p>
             </div>
 
             <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12" id="category-filters">
@@ -272,7 +404,7 @@
     </section>
 
     <!-- Interactive Skin Type & Beauty Test -->
-    <section id="skin-test" class="py-20 bg-white border-y border-blush-200/70">
+    <section id="skin-test" class="relative z-10 py-20 bg-white/85 backdrop-blur-md border-y border-blush-200/70">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-10">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blush-100 text-rose-deep text-xs font-bold mb-3">
@@ -306,7 +438,7 @@
                     </div>
                 </div>
 
-                <button onclick="runSkinTest()" class="w-full gradient-btn text-white font-bold py-4 rounded-2xl shadow-lg shadow-rose-dusty/20 flex items-center justify-center gap-2 transition-all">
+                <button onclick="runSkinTest()" class="w-full gradient-btn text-white font-bold py-4 rounded-2xl shadow-lg flex items-center justify-center gap-2 transition-all">
                     <i data-lucide="sparkles" class="w-5 h-5"></i>
                     <span>پێشنیارە تایبەتەکانم ببینە</span>
                 </button>
@@ -317,7 +449,7 @@
     </section>
 
     <!-- How-To & Tutorials Section -->
-    <section id="tutorials" class="py-20">
+    <section id="tutorials" class="relative z-10 py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-12">
                 <span class="text-rose-dusty font-semibold text-sm block mb-2">فێرکاری بەکارهێنان</span>
@@ -384,10 +516,10 @@
     </section>
 
     <!-- Why Choose Lune -->
-    <section class="py-16 bg-blush-100/70 border-y border-blush-200/80">
+    <section class="relative z-10 py-16 bg-blush-100/70 border-y border-blush-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid md:grid-cols-3 gap-8 text-center">
-                <div class="bg-white rounded-3xl p-8 border border-rose-muted/40 shadow-sm">
+                <div class="bg-white/90 rounded-3xl p-8 border border-rose-muted/40 shadow-sm">
                     <div class="w-14 h-14 rounded-full bg-blush-100 text-rose-deep flex items-center justify-center mx-auto mb-4">
                         <i data-lucide="award" class="w-7 h-7"></i>
                     </div>
@@ -395,7 +527,7 @@
                     <p class="text-sm text-gray-500">هەموو بەرهەمەکان بە پێکهاتەی ڕەسەن و ستانداردی ئەوروپی و بەریتانی بەرهەمهێنراون.</p>
                 </div>
 
-                <div class="bg-white rounded-3xl p-8 border border-rose-muted/40 shadow-sm">
+                <div class="bg-white/90 rounded-3xl p-8 border border-rose-muted/40 shadow-sm">
                     <div class="w-14 h-14 rounded-full bg-blush-100 text-rose-deep flex items-center justify-center mx-auto mb-4">
                         <i data-lucide="shield-check" class="w-7 h-7"></i>
                     </div>
@@ -403,7 +535,7 @@
                     <p class="text-sm text-gray-500">سەلامەت بۆ پێستی هەستیار و بێ هیچ ماددەیەکی زیانبەخش و پارابین.</p>
                 </div>
 
-                <div class="bg-white rounded-3xl p-8 border border-rose-muted/40 shadow-sm">
+                <div class="bg-white/90 rounded-3xl p-8 border border-rose-muted/40 shadow-sm">
                     <div class="w-14 h-14 rounded-full bg-blush-100 text-rose-deep flex items-center justify-center mx-auto mb-4">
                         <i data-lucide="truck" class="w-7 h-7"></i>
                     </div>
@@ -415,7 +547,7 @@
     </section>
 
     <!-- Newsletter / Contact Section -->
-    <section id="contact" class="py-20">
+    <section id="contact" class="relative z-10 py-20">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             <div class="text-center max-w-2xl mx-auto mb-4">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blush-100 text-rose-deep text-xs font-bold mb-3">
@@ -427,7 +559,7 @@
             </div>
 
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-                <a href="https://wa.me/9647702132299" target="_blank" rel="noopener noreferrer" class="lune-card rounded-3xl p-6 text-center group transition-all hover:-translate-y-1 flex flex-col items-center">
+                <a href="https://wa.me/9647702132299" target="_blank" rel="noopener noreferrer" class="lune-card rounded-3xl p-6 text-center group flex flex-col items-center">
                     <div class="w-14 h-14 rounded-full bg-blush-100 text-rose-deep flex items-center justify-center mb-4 group-hover:bg-rose-dusty group-hover:text-white transition-colors shadow-sm">
                         <i data-lucide="phone-call" class="w-6 h-6"></i>
                     </div>
@@ -435,7 +567,7 @@
                     <span dir="ltr" class="text-base font-extrabold text-gray-800 group-hover:text-rose-deep transition-colors">07702132299</span>
                 </a>
 
-                <a href="mailto:info@lunebeauty.uk" class="lune-card rounded-3xl p-6 text-center group transition-all hover:-translate-y-1 flex flex-col items-center">
+                <a href="mailto:info@lunebeauty.uk" class="lune-card rounded-3xl p-6 text-center group flex flex-col items-center">
                     <div class="w-14 h-14 rounded-full bg-blush-100 text-rose-deep flex items-center justify-center mb-4 group-hover:bg-rose-dusty group-hover:text-white transition-colors shadow-sm">
                         <i data-lucide="mail" class="w-6 h-6"></i>
                     </div>
@@ -443,7 +575,7 @@
                     <span dir="ltr" class="text-sm font-extrabold text-gray-800 group-hover:text-rose-deep transition-colors break-all">info@lunebeauty.uk</span>
                 </a>
 
-                <a href="https://www.instagram.com/lune_beautty/" target="_blank" rel="noopener noreferrer" class="lune-card rounded-3xl p-6 text-center group transition-all hover:-translate-y-1 flex flex-col items-center">
+                <a href="https://www.instagram.com/lune_beautty/" target="_blank" rel="noopener noreferrer" class="lune-card rounded-3xl p-6 text-center group flex flex-col items-center">
                     <div class="w-14 h-14 rounded-full bg-blush-100 text-rose-deep flex items-center justify-center mb-4 group-hover:bg-rose-dusty group-hover:text-white transition-colors shadow-sm">
                         <i data-lucide="instagram" class="w-6 h-6"></i>
                     </div>
@@ -451,7 +583,7 @@
                     <span dir="ltr" class="text-base font-extrabold text-gray-800 group-hover:text-rose-deep transition-colors">@lune_beautty</span>
                 </a>
 
-                <a href="https://www.tiktok.com/@lune_beautty" target="_blank" rel="noopener noreferrer" class="lune-card rounded-3xl p-6 text-center group transition-all hover:-translate-y-1 flex flex-col items-center">
+                <a href="https://www.tiktok.com/@lune_beautty" target="_blank" rel="noopener noreferrer" class="lune-card rounded-3xl p-6 text-center group flex flex-col items-center">
                     <div class="w-14 h-14 rounded-full bg-blush-100 text-rose-deep flex items-center justify-center mb-4 group-hover:bg-rose-dusty group-hover:text-white transition-colors shadow-sm">
                         <i data-lucide="music-2" class="w-6 h-6"></i>
                     </div>
@@ -476,7 +608,7 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-blush-200 pt-12 pb-8">
+    <footer class="relative z-10 bg-white/90 border-t border-blush-200 pt-12 pb-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-blush-100">
                 <div dir="ltr" class="text-center md:text-left">
@@ -530,7 +662,7 @@
                 <span class="font-bold text-gray-700">کۆی گشتی:</span>
                 <span id="cart-total-price" class="text-xl font-extrabold text-rose-deep">٠ هەزار د.ع</span>
             </div>
-            <button onclick="openCheckoutModal()" class="w-full gradient-btn text-white font-bold py-4 rounded-2xl shadow-lg shadow-rose-dusty/20 transition-all">
+            <button onclick="openCheckoutModal()" class="w-full gradient-btn text-white font-bold py-4 rounded-2xl shadow-lg transition-all">
                 تەواوکردنی داواکاری
             </button>
         </div>
@@ -635,18 +767,19 @@
     </div>
 
     <!-- Toast Notification -->
-    <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-rose-deep text-white px-6 py-3.5 rounded-2xl shadow-xl flex items-center gap-2.5 text-sm font-semibold">
+    <div id="toast" class="hidden fixed bottom-6 right-6 z-50 gradient-btn text-white px-6 py-3.5 rounded-2xl shadow-xl flex items-center gap-2.5 text-sm font-semibold">
         <i data-lucide="check-circle" class="w-5 h-5"></i>
         <span id="toast-msg">بە سەرکەوتوویی زیادکرا بۆ سەبەتە!</span>
     </div>
 
     <script>
-        const WHATSAPP_NUMBER = "9647702132299"; // 07702132299 بە کۆدی عێراق
+        const WHATSAPP_NUMBER = "9647702132299";
         const INSTAGRAM_URL = "https://www.instagram.com/lune_beautty/";
         const TIKTOK_URL = "https://www.tiktok.com/@lune_beautty";
 
         let currentWazeUrl = "";
         let currentGmapsUrl = "";
+        let activeProductId = null;
 
         const products = [
             {
@@ -659,7 +792,8 @@
                 rating: 4.9,
                 image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=700&q=80",
                 bg: "from-amber-50 to-blush-100",
-                badge: "داشکاندنی ٢٦٪",
+                theme: { accent: "#D97706", deep: "#B45309", soft: "#FEF3C7", glow: "rgba(217, 119, 6, 0.25)" },
+                badge: "🎄 سەری ساڵ ٢٦٪",
                 desc: "سێرۆمی ڤیتامین C بە کوالیتی بەریتانی بۆ ڕۆشنکردنەوە و شێدارکردنەوەی پێست.",
                 skinTypes: ["dry", "combination", "sensitive"],
                 goals: ["glow", "hydrate"]
@@ -674,6 +808,7 @@
                 rating: 4.8,
                 image: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=700&q=80",
                 bg: "from-pink-100 to-rose-100",
+                theme: { accent: "#E11D48", deep: "#9F1239", soft: "#FFE4E6", glow: "rgba(225, 29, 72, 0.25)" },
                 badge: "نوێ",
                 desc: "ڕەنگی پەمەیی ناسک، بۆ ماوەی ١٢ کاتژمێر دەمێنێتەوە بێ وشککردنی لێو.",
                 skinTypes: ["oily", "dry", "combination", "sensitive"],
@@ -689,6 +824,7 @@
                 rating: 4.9,
                 image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80",
                 bg: "from-blush-100 to-purple-50",
+                theme: { accent: "#9333EA", deep: "#6B21A8", soft: "#F3E8FF", glow: "rgba(147, 51, 234, 0.25)" },
                 badge: "پڕفرۆشترین",
                 desc: "بێ سولفات، بۆ بەهێزکردن و بریقەدارکردنی قژی وشک و بۆیاخکراو.",
                 skinTypes: ["oily", "dry", "combination", "sensitive"],
@@ -704,6 +840,7 @@
                 rating: 4.7,
                 image: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=700&q=80",
                 bg: "from-orange-50 to-blush-100",
+                theme: { accent: "#EA580C", deep: "#9A3412", soft: "#FFEDD5", glow: "rgba(234, 88, 12, 0.25)" },
                 badge: "داشکاندنی ٢٩٪",
                 desc: "٨ فڵچەی زۆر نەرم و کوالیتی بەرز لەگەڵ جانتایەکی شیک.",
                 skinTypes: ["oily", "dry", "combination", "sensitive"],
@@ -719,7 +856,8 @@
                 rating: 4.9,
                 image: "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=700&q=80",
                 bg: "from-sky-50 to-blush-100",
-                badge: "تاقیکراوە",
+                theme: { accent: "#0284C7", deep: "#0369A1", soft: "#E0F2FE", glow: "rgba(2, 132, 199, 0.25)" },
+                badge: "❄️ هۆلۆگرام",
                 desc: "شێدارکردنەوەی قووڵ بۆ ماوەی ٢٤ کاتژمێر، گونجاو بۆ پێستی هەستیار و وشک.",
                 skinTypes: ["dry", "sensitive"],
                 goals: ["hydrate"]
@@ -734,6 +872,7 @@
                 rating: 4.8,
                 image: "https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?auto=format&fit=crop&w=700&q=80",
                 bg: "from-rose-50 to-amber-50",
+                theme: { accent: "#DB2777", deep: "#9D174D", soft: "#FCE7F3", glow: "rgba(219, 39, 119, 0.25)" },
                 badge: "کوالیتی بەریتانی",
                 desc: "داپۆشینی مامناوەند و زۆر سروشتی، بێ قورسکردنی پێست.",
                 skinTypes: ["oily", "combination"],
@@ -749,6 +888,7 @@
                 rating: 4.9,
                 image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=700&q=80",
                 bg: "from-amber-50 to-pink-50",
+                theme: { accent: "#0D9488", deep: "#115E59", soft: "#CCFBF1", glow: "rgba(13, 148, 136, 0.25)" },
                 badge: "ئۆفەر",
                 desc: "قژی ماندوو لە ڕەگەوە تا سەر نەرم و بریقەدار دەکات.",
                 skinTypes: ["dry", "combination", "oily", "sensitive"],
@@ -764,6 +904,7 @@
                 rating: 4.8,
                 image: "https://images.unsplash.com/photo-1590439471364-192aa70c0b53?auto=format&fit=crop&w=700&q=80",
                 bg: "from-pink-100 to-white",
+                theme: { accent: "#EC4899", deep: "#BE185D", soft: "#FCE7F3", glow: "rgba(236, 72, 153, 0.25)" },
                 badge: "شاھانە",
                 desc: "بەردی سروشتی پەمەیی بۆ چالاککردنی سووڕی خوێن و کەمکردنەوەی ئاوسانی چاو.",
                 skinTypes: ["oily", "dry", "combination", "sensitive"],
@@ -779,6 +920,7 @@
                 rating: 5.0,
                 image: "centella.JPG",
                 bg: "from-rose-50 to-blush-100",
+                theme: { accent: "#4F46E5", deep: "#3730A3", soft: "#E0E7FF", glow: "rgba(79, 70, 229, 0.25)" },
                 badge: "داشکاندنی تایبەت",
                 desc: "نرخ ٣٠ ھەزار، دوای داشکاندن ٢٥ ھەزار — پاراستنێکی زانستی و ناسک بە Centella Asiatica و Hyaluronic Acid بێ White Cast.",
                 usageSummary: "کۆتا هەنگاوی بەیانیان (یاسای دوو پەنجە، ١٥ خولەک پێش خۆر، نوێکردنەوە هەر ٢–٣ کاتژمێر).",
@@ -829,6 +971,37 @@
 
         lucide.createIcons();
 
+        // Spawn gentle holiday snow
+        (function createSnow() {
+            const layer = document.getElementById('snow-layer');
+            for (let i = 0; i < 24; i++) {
+                const dot = document.createElement('span');
+                dot.className = 'snow-dot';
+                const size = 4 + (i % 5);
+                dot.style.width = `${size}px`;
+                dot.style.height = `${size}px`;
+                dot.style.left = `${(i * 4.3) % 100}%`;
+                dot.style.animationDuration = `${8 + (i % 7)}s`;
+                dot.style.animationDelay = `${-(i % 9)}s`;
+                layer.appendChild(dot);
+            }
+        })();
+
+        function applyProductTheme(productId) {
+            const p = products.find(item => item.id === productId);
+            if (!p || !p.theme) return;
+            activeProductId = productId;
+            const root = document.documentElement;
+            root.style.setProperty('--theme-accent', p.theme.accent);
+            root.style.setProperty('--theme-accent-deep', p.theme.deep);
+            root.style.setProperty('--theme-soft', p.theme.soft);
+            root.style.setProperty('--theme-glow', p.theme.glow);
+
+            document.querySelectorAll('[data-product-card]').forEach(card => {
+                card.classList.toggle('active-product', Number(card.dataset.productCard) === productId);
+            });
+        }
+
         const mobileBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
@@ -850,8 +1023,8 @@
             const filtered = cat === 'all' ? products : products.filter(p => p.category === cat);
 
             grid.innerHTML = filtered.map(p => `
-                <article class="lune-card rounded-3xl p-4 flex flex-col transition-all group">
-                    <div class="relative aspect-square rounded-2xl bg-gradient-to-tr ${p.bg} mb-4 overflow-hidden cursor-pointer" onclick="openProductModal(${p.id})">
+                <article data-product-card="${p.id}" onclick="applyProductTheme(${p.id})" class="lune-card ${activeProductId === p.id ? 'active-product' : ''} rounded-3xl p-4 flex flex-col cursor-pointer group">
+                    <div class="relative aspect-square rounded-2xl bg-gradient-to-tr ${p.bg} mb-4 overflow-hidden" ondblclick="openProductModal(${p.id})">
                         <span class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full bg-white/95 text-rose-deep text-[11px] font-bold shadow-sm">${p.badge}</span>
                         <img
                             src="${p.image}"
@@ -867,7 +1040,7 @@
                         ${p.usageSummary ? `
                             <div class="bg-blush-50 border border-rose-muted/40 rounded-xl p-2.5 mb-3 text-[11px] text-gray-700 leading-relaxed">
                                 <strong class="text-rose-deep">خوێندنەوە و بەکارهێنان:</strong> ${p.usageSummary}
-                                <button type="button" onclick="openProductModal(${p.id})" class="text-rose-deep font-bold underline mr-1">وردەکاری زیاتر</button>
+                                <button type="button" onclick="event.stopPropagation(); openProductModal(${p.id})" class="text-rose-deep font-bold underline mr-1">وردەکاری زیاتر</button>
                             </div>
                         ` : ''}
                         <div class="mt-auto">
@@ -879,11 +1052,11 @@
                                 </div>
                             </div>
                             <div class="flex gap-2">
-                                <button onclick="addToCart(${p.id})" class="flex-1 gradient-btn text-white text-xs font-bold py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5">
+                                <button onclick="event.stopPropagation(); applyProductTheme(${p.id}); addToCart(${p.id})" class="flex-1 gradient-btn text-white text-xs font-bold py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5">
                                     <i data-lucide="plus" class="w-4 h-4"></i>
                                     <span>زیادکردن بۆ سەبەتە</span>
                                 </button>
-                                <button onclick="openProductModal(${p.id})" class="p-2.5 rounded-xl bg-blush-100 text-rose-deep hover:bg-blush-200 transition-colors" aria-label="وردەکاری">
+                                <button onclick="event.stopPropagation(); applyProductTheme(${p.id}); openProductModal(${p.id})" class="p-2.5 rounded-xl bg-blush-100 text-rose-deep hover:bg-blush-200 transition-colors" aria-label="وردەکاری">
                                     <i data-lucide="eye" class="w-4 h-4"></i>
                                 </button>
                             </div>
@@ -925,7 +1098,7 @@
                 cart.push({ ...product, qty: 1 });
             }
             updateCartUI();
-            showToast(`"${product.name}" زیادکرا بۆ سەبەتە!`);
+            showToast(`"${product.name}" زیادکرا و ڕەنگی سایت گۆڕا!`);
         }
 
         function changeQty(productId, delta) {
@@ -1115,9 +1288,7 @@
                 if (navigator.clipboard && navigator.clipboard.writeText) {
                     await navigator.clipboard.writeText(message);
                 }
-            } catch (_) {
-                // ئەگەر clipboard بلۆک بوو هەر پەیجەکە دەکرێتەوە
-            }
+            } catch (_) {}
 
             window.open(url, '_blank', 'noopener,noreferrer');
             closeCheckoutModal();
@@ -1188,6 +1359,7 @@
         function runSkinTest() {
             const matches = products.filter(p => p.skinTypes.includes(selectedSkin) && p.goals.includes(selectedGoal));
             const recommended = matches.length > 0 ? matches[0] : products[0];
+            applyProductTheme(recommended.id);
             const resBox = document.getElementById('quiz-result');
             resBox.classList.remove('hidden');
             resBox.innerHTML = `
@@ -1227,7 +1399,7 @@
             document.getElementById('tutorial-modal').classList.add('hidden');
         }
 
-        let totalSecs = 2 * 86400 + 14 * 3600 + 35 * 60 + 50;
+        let totalSecs = 8 * 86400 + 16 * 3600 + 13 * 60 + 45;
         setInterval(() => {
             if (totalSecs > 0) totalSecs--;
             const d = Math.floor(totalSecs / 86400);
