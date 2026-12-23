@@ -95,7 +95,6 @@
     <header class="fixed top-0 left-0 right-0 z-40 glass-header transition-all">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
-                <!-- Logo -->
                 <a href="#home" class="flex items-center gap-2.5 group">
                     <div class="w-10 h-10 rounded-full rose-gold-badge flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
                         <i data-lucide="sparkles" class="w-5 h-5"></i>
@@ -106,7 +105,6 @@
                     </div>
                 </a>
 
-                <!-- Desktop Navigation -->
                 <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-charcoal">
                     <a href="#home" class="hover:text-rose-dusty transition-colors">سەرەکی</a>
                     <a href="#products" class="hover:text-rose-dusty transition-colors">بەرهەمەکان</a>
@@ -116,7 +114,6 @@
                     <a href="#contact" class="hover:text-rose-dusty transition-colors">پەیوەندی</a>
                 </nav>
 
-                <!-- Cart & Mobile Menu -->
                 <div class="flex items-center gap-3">
                     <button id="cart-toggle-btn" onclick="toggleCart()" class="relative p-2.5 rounded-full bg-blush-100 hover:bg-blush-200 text-rose-deep transition-colors" aria-label="سەبەتەی کڕین">
                         <i data-lucide="shopping-bag" class="w-5 h-5"></i>
@@ -129,7 +126,6 @@
             </div>
         </div>
 
-        <!-- Mobile Menu Dropdown -->
         <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-blush-200 px-4 py-4 space-y-2 shadow-lg">
             <a href="#home" class="block px-4 py-2.5 rounded-xl hover:bg-blush-50 hover:text-rose-dusty font-medium">سەرەکی</a>
             <a href="#products" class="block px-4 py-2.5 rounded-xl hover:bg-blush-50 hover:text-rose-dusty font-medium">بەرهەمەکان</a>
@@ -173,7 +169,6 @@
                     </div>
                 </div>
 
-                <!-- Hero Decorative Visual Card -->
                 <div class="lg:col-span-5">
                     <div class="relative mx-auto max-w-sm">
                         <div class="lune-card rounded-[2.5rem] p-5 sm:p-6 text-center relative overflow-hidden">
@@ -227,7 +222,6 @@
                     <p class="text-pink-100 text-sm sm:text-base">بە دەستگەیشتنی سنووردار! پاکێجی مکیاج و چاودێری پێست بە نرخی تایبەت.</p>
                 </div>
 
-                <!-- Live Countdown Timer -->
                 <div class="flex items-center gap-3 sm:gap-4" dir="ltr">
                     <div class="bg-white/15 backdrop-blur-md rounded-2xl px-4 py-3 text-center min-w-[70px]">
                         <span id="timer-days" class="block text-2xl sm:text-3xl font-extrabold">02</span>
@@ -263,7 +257,6 @@
                 <p class="text-gray-500 text-sm sm:text-base">هەموو بەرهەمەکان بە ستانداردی بەریتانی دروستکراون و تاقیکراونەتەوە بۆ پێست و قژی تۆ.</p>
             </div>
 
-            <!-- Category Filter Pills -->
             <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12" id="category-filters">
                 <button data-cat="all" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all gradient-btn text-white shadow-md">هەموو</button>
                 <button data-cat="makeup" class="cat-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-charcoal border border-rose-muted/60 hover:bg-blush-100">مکیاج</button>
@@ -272,7 +265,6 @@
                 <button data-cat="tools" class="cat-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-charcoal border border-rose-muted/60 hover:bg-blush-100">ئامێری جوانکاری</button>
             </div>
 
-            <!-- Products Grid -->
             <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 <!-- Rendered by JavaScript -->
             </div>
@@ -536,7 +528,7 @@
         <div class="p-6 border-t border-blush-200 bg-blush-50/70">
             <div class="flex items-center justify-between mb-4">
                 <span class="font-bold text-gray-700">کۆی گشتی:</span>
-                <span id="cart-total-price" class="text-2xl font-extrabold text-rose-deep">0 هەزار د.ع</span>
+                <span id="cart-total-price" class="text-2xl font-extrabold text-rose-deep">$0.00</span>
             </div>
             <button onclick="openCheckout()" class="w-full gradient-btn text-white font-bold py-4 rounded-2xl shadow-lg shadow-rose-dusty/20 transition-all">
                 تەواوکردنی داواکاری
@@ -572,31 +564,6 @@
 
     <script>
         const products = [
-            {
-                id: 9,
-                name: "سیرۆمی دژەخۆری مەداگاسکار سێنتێلا",
-                brandSub: "SKIN1004 Madagascar Centella Water-Fit Sun Serum (SPF50+ PA++++)",
-                category: "skincare",
-                price: 25,
-                oldPrice: 30,
-                priceLabel: "٢٥ ھەزار",
-                oldPriceLabel: "٣٠ ھەزار",
-                rating: 5.0,
-                image: "centella.jpg.JPG",
-                bg: "from-rose-50 to-blush-100",
-                badge: "داشکاندنی تایبەت",
-                desc: "نرخ ٣٠ ھەزار، دوای داشکاندن ٢٥ ھەزار — پاراستنێکی زانستی و ناسک بە Centella Asiatica و Hyaluronic Acid بێ White Cast.",
-                usageSteps: [
-                    "شوێنی لە ڕۆتیندا (Layering): وەک کۆتا هەنگاوی ڕۆتینی بەیانیان بەکاردێت، دوای شۆردنی دەموچاو، تۆنەر، سیرۆم و کرێمی شێدارکەرەوە (Moisturizer)، و پێش لێدانی ماکیاژ.",
-                    "یاسای دوو پەنجە (Two-Finger Rule): بۆ پاراستنی تەواوی SPF50+ و PA++++، دوو هێڵی درێژ لەسەر پەنجەی نیشانە و ناوەڕاست دابنێ بۆ دەموچاو، مل و گوێیەکان.",
-                    "کاتی گونجاو: لانیکەم ١٥ خولەک پێش چوونە بەر خۆر بیدە لە پێست تا چینێکی پارێزەری یەکسان دروست بکات.",
-                    "شێوازی بڵاوکردنەوە: بە لێدانی نەرم (Patting) یان مەساجی سووک بڵاوی بکەرەوە تا بە تەواوی هەڵمژرێت.",
-                    "نوێکردنەوە (Reapplication): هەر ٢ بۆ ٣ کاتژمێر جارێک دووبارەی بکەرەوە ئەگەر لە دەرەوە بوویت یان ئارەقت کردەوە."
-                ],
-                educationalNote: "بوونی Centella Asiatica و Hyaluronic Acid جگە لە پاراستن لە تیشکەکانی UVA و UVB، پێست ئارام دەکاتەوە و شێداری دەکات؛ گونجاوە بۆ پێستی هەستیار، وشک و تێکەڵ.",
-                skinTypes: ["dry", "combination", "sensitive", "oily"],
-                goals: ["glow", "hydrate"]
-            },
             {
                 id: 1,
                 name: "سێرۆمی زێڕینی ڕۆشنکەرەوە",
@@ -716,6 +683,32 @@
                 desc: "بەردی سروشتی پەمەیی بۆ چالاککردنی سووڕی خوێن و کەمکردنەوەی ئاوسانی چاو.",
                 skinTypes: ["oily", "dry", "combination", "sensitive"],
                 goals: ["glow", "hydrate"]
+            },
+            {
+                id: 9,
+                name: "سیرۆمی دژەخۆری مەداگاسکار سێنتێلا",
+                brandSub: "SKIN1004 Madagascar Centella Water-Fit Sun Serum (SPF50+ PA++++)",
+                category: "skincare",
+                price: 25,
+                oldPrice: 30,
+                priceText: "٢٥ ھەزار",
+                oldPriceText: "٣٠ ھەزار",
+                rating: 5.0,
+                image: "centella.JPG",
+                bg: "from-rose-50 to-blush-100",
+                badge: "داشکاندنی تایبەت",
+                desc: "نرخ ٣٠ ھەزار، دوای داشکاندن ٢٥ ھەزار — پاراستنێکی زانستی و ناسک بە Centella Asiatica و Hyaluronic Acid بێ White Cast.",
+                usageSummary: "کۆتا هەنگاوی بەیانیان (یاسای دوو پەنجە، ١٥ خولەک پێش خۆر، نوێکردنەوە هەر ٢–٣ کاتژمێر).",
+                usageSteps: [
+                    "شوێنی لە ڕۆتیندا (Layering): وەک کۆتا هەنگاوی ڕۆتینی بەیانیان بەکاردێت، دوای شۆردنی دەموچاو، تۆنەر، سیرۆم و کرێمی شێدارکەرەوە (Moisturizer)، و پێش لێدانی ماکیاژ.",
+                    "یاسای دوو پەنجە (Two-Finger Rule): دوو هێڵی درێژ لەسەر پەنجەی نیشانە و ناوەڕاست دابنێ بۆ دەموچاو، مل و گوێیەکان بۆ پاراستنی تەواوی SPF50+ و PA++++.",
+                    "کاتی گونجاو: لانیکەم ١٥ خولەک پێش چوونە بەر خۆر بیدە لە پێست تا چینێکی پارێزەر دروست بکات.",
+                    "شێوازی بڵاوکردنەوە: بە لێدانی نەرم (Patting) بڵاوی بکەرەوە تا بێ White Cast بچێتە ناو پێست.",
+                    "نوێکردنەوە: هەر ٢ بۆ ٣ کاتژمێر جارێک دووبارەی بکەرەوە ئەگەر لە دەرەوە بوویت یان ئارەقت کردەوە."
+                ],
+                educationalNote: "بوونی Centella Asiatica و Hyaluronic Acid پێست ئارام دەکاتەوە و شێداری دەکات؛ گونجاوە بۆ پێستی هەستیار، وشک و تێکەڵ.",
+                skinTypes: ["dry", "combination", "sensitive", "oily"],
+                goals: ["glow", "hydrate"]
             }
         ];
 
@@ -758,16 +751,16 @@
         mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
         mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
 
-        function formatPrice(p) {
-            if (p.priceLabel) {
+        function priceMarkup(p, large = false) {
+            if (p.priceText) {
                 return `
-                    <span class="text-base font-extrabold text-rose-deep">${p.priceLabel}</span>
-                    <span class="text-xs text-gray-400 line-through">${p.oldPriceLabel}</span>
+                    <span class="${large ? 'text-xl' : 'text-base'} font-extrabold text-rose-deep">${p.priceText}</span>
+                    <span class="${large ? 'text-sm' : 'text-xs'} text-gray-400 line-through">${p.oldPriceText || ''}</span>
                 `;
             }
             return `
-                <span class="text-lg font-extrabold text-rose-deep" dir="ltr">$${p.price}</span>
-                <span class="text-xs text-gray-400 line-through" dir="ltr">$${p.oldPrice}</span>
+                <span class="${large ? 'text-2xl' : 'text-lg'} font-extrabold text-rose-deep" dir="ltr">$${p.price}</span>
+                <span class="${large ? 'text-sm' : 'text-xs'} text-gray-400 line-through" dir="ltr">$${p.oldPrice}</span>
             `;
         }
 
@@ -789,24 +782,30 @@
                     <div class="flex-1 flex flex-col">
                         <span dir="ltr" class="text-[11px] text-rose-gold font-semibold text-right mb-0.5">${p.brandSub}</span>
                         <h3 class="font-bold text-gray-800 text-base mb-1.5 group-hover:text-rose-dusty transition-colors">${p.name}</h3>
-                        <p class="text-xs text-gray-500 mb-3 line-clamp-3 flex-1">${p.desc}</p>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="flex items-center gap-2">
-                                ${formatPrice(p)}
+                        <p class="text-xs text-gray-500 mb-2">${p.desc}</p>
+                        ${p.usageSummary ? `
+                            <div class="bg-blush-50 border border-rose-muted/40 rounded-xl p-2.5 mb-3 text-[11px] text-gray-700 leading-relaxed">
+                                <strong class="text-rose-deep">خوێندنەوە و بەکارهێنان:</strong> ${p.usageSummary}
+                                <button type="button" onclick="openProductModal(${p.id})" class="text-rose-deep font-bold underline mr-1">وردەکاری زیاتر</button>
                             </div>
-                            <div class="flex items-center gap-0.5 text-amber-400 text-xs font-bold">
-                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
-                                <span class="text-gray-600">${p.rating}</span>
+                        ` : ''}
+                        <div class="mt-auto">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-2">${priceMarkup(p, false)}</div>
+                                <div class="flex items-center gap-0.5 text-amber-400 text-xs font-bold">
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                                    <span class="text-gray-600">${p.rating}</span>
+                                </div>
                             </div>
-                        </div>
-                        <div class="flex gap-2">
-                            <button onclick="addToCart(${p.id})" class="flex-1 gradient-btn text-white text-xs font-bold py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5">
-                                <i data-lucide="plus" class="w-4 h-4"></i>
-                                <span>زیادکردن بۆ سەبەتە</span>
-                            </button>
-                            <button onclick="openProductModal(${p.id})" class="p-2.5 rounded-xl bg-blush-100 text-rose-deep hover:bg-blush-200 transition-colors" aria-label="وردەکاری">
-                                <i data-lucide="eye" class="w-4 h-4"></i>
-                            </button>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(${p.id})" class="flex-1 gradient-btn text-white text-xs font-bold py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                    <span>زیادکردن بۆ سەبەتە</span>
+                                </button>
+                                <button onclick="openProductModal(${p.id})" class="p-2.5 rounded-xl bg-blush-100 text-rose-deep hover:bg-blush-200 transition-colors" aria-label="وردەکاری">
+                                    <i data-lucide="eye" class="w-4 h-4"></i>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </article>
@@ -872,7 +871,7 @@
             const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
 
             badge.textContent = totalItems;
-            totalEl.textContent = totalPrice === 0 ? "0 هەزار د.ع" : `${totalPrice} (کۆی یەکە)`;
+            totalEl.textContent = `$${totalPrice.toFixed(2)}`;
 
             if (cart.length === 0) {
                 container.innerHTML = `
@@ -889,7 +888,7 @@
                         </div>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-gray-800 text-sm truncate">${item.name}</h4>
-                            <span class="text-xs font-bold text-rose-deep">${item.priceLabel ? item.priceLabel + ' د.ع' : '$' + item.price}</span>
+                            <span class="text-xs font-bold text-rose-deep">${item.priceText ? item.priceText + ' د.ع' : '$' + item.price}</span>
                         </div>
                         <div class="flex items-center gap-1.5 bg-white rounded-xl px-2 py-1 border border-blush-200">
                             <button onclick="changeQty(${item.id}, 1)" class="text-rose-deep font-bold px-1">+</button>
@@ -920,7 +919,7 @@
             const p = products.find(item => item.id === id);
             if (!p) return;
 
-            const usageHtml = p.usageSteps ? `
+            const usageSection = Array.isArray(p.usageSteps) ? `
                 <div class="bg-blush-50 rounded-2xl p-4 mb-5 border border-rose-muted/40 text-right">
                     <h4 class="text-sm font-extrabold text-rose-deep mb-2.5">ڕێنمایی زانستی و وردی بەکارهێنان:</h4>
                     <ol class="list-decimal pr-5 space-y-2 text-xs text-gray-700 leading-relaxed">
@@ -937,12 +936,10 @@
                 <span dir="ltr" class="text-xs text-rose-gold font-bold block mb-1">${p.brandSub}</span>
                 <h3 class="text-2xl font-extrabold text-gray-800 mb-2">${p.name}</h3>
                 <p class="text-sm text-gray-600 leading-relaxed mb-4">${p.desc}</p>
-                ${usageHtml}
+                ${usageSection}
                 <div class="flex items-center justify-between mb-6 p-3.5 rounded-2xl bg-blush-50">
-                    <span class="text-sm font-bold text-gray-700">نرخ (٣٠ هەزار، دوای داشکاندن ٢٥ هەزار):</span>
-                    <div class="flex items-center gap-2">
-                        ${formatPrice(p)}
-                    </div>
+                    <span class="text-sm font-bold text-gray-700">نرخی داشکاندن:</span>
+                    <div class="flex items-center gap-2">${priceMarkup(p, true)}</div>
                 </div>
                 <button onclick="addToCart(${p.id}); closeProductModal();" class="w-full gradient-btn text-white font-bold py-3.5 rounded-2xl shadow-md">
                     زیادکردن بۆ سەبەتەی کڕین
@@ -995,7 +992,7 @@
                         <p class="text-xs text-gray-500 mt-1">${recommended.desc}</p>
                     </div>
                     <button onclick="addToCart(${recommended.id})" class="gradient-btn text-white text-xs font-bold px-5 py-3 rounded-xl shrink-0">
-                        زیادکردن بۆ سەبەتە (${recommended.priceLabel ? recommended.priceLabel : '$' + recommended.price})
+                        زیادکردن بۆ سەبەتە (${recommended.priceText || '$' + recommended.price})
                     </button>
                 </div>
             `;
