@@ -559,16 +559,21 @@
                     <input id="co-address" type="text" required placeholder="نموونە: سلێمانی - بەختیاری - نزیک..." class="w-full bg-blush-50 border border-rose-muted/60 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-rose-dusty">
                 </div>
 
-                <!-- Required Location Block -->
-                <div class="p-3.5 rounded-2xl bg-blush-50 border border-rose-muted/60 space-y-2">
-                    <div class="flex items-center justify-between gap-2">
-                        <label class="block text-xs font-bold text-rose-deep">لۆکەیشن (GPS یان لینکی نەخشە) *</label>
-                        <button type="button" onclick="fetchGpsLocation()" class="inline-flex items-center gap-1 text-[11px] font-bold px-3 py-1.5 rounded-lg bg-white text-rose-deep border border-rose-muted/60 hover:bg-blush-100">
-                            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
-                            <span id="gps-btn-text">وەرگرتنی GPS</span>
-                        </button>
+                <!-- Required Waze + GPS Location Block -->
+                <div class="p-3.5 rounded-2xl bg-blush-50 border border-rose-muted/60 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <label class="block text-xs font-bold text-rose-deep">لۆکەیشن (Waze / GPS) *</label>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="fetchGpsAndWaze()" class="inline-flex items-center gap-1 text-[11px] font-bold px-3 py-1.5 rounded-lg gradient-btn text-white shadow-sm">
+                                <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+                                <span id="gps-btn-text">لۆکەیشنی ئۆتۆماتیک</span>
+                            </button>
+                            <a id="waze-open-btn" href="https://waze.com/ul" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white">
+                                <span>Waze</span>
+                            </a>
+                        </div>
                     </div>
-                    <input id="co-location" type="text" required placeholder="لینک یان پۆینت (GPS) بنووسە یان دوگمەی GPS دابگرە" class="w-full bg-white border border-rose-muted/60 rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:border-rose-dusty">
+                    <input id="co-location" type="text" required placeholder="بە دوگمەی (لۆکەیشنی ئۆتۆماتیک) وەربگرە..." class="w-full bg-white border border-rose-muted/60 rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:border-rose-dusty">
                     <p id="co-location-error" class="hidden text-[11px] text-red-600 font-semibold"></p>
                 </div>
 
@@ -639,6 +644,9 @@
         const WHATSAPP_NUMBER = "9647702132299"; // 07702132299 بە کۆدی عێراق
         const INSTAGRAM_URL = "https://www.instagram.com/lune_beautty/";
         const TIKTOK_URL = "https://www.tiktok.com/@lune_beautty";
+
+        let currentWazeUrl = "";
+        let currentGmapsUrl = "";
 
         const products = [
             {
@@ -998,15 +1006,16 @@
             document.getElementById('checkout-modal').classList.add('hidden');
         }
 
-        function fetchGpsLocation() {
+        function fetchGpsAndWaze() {
             const locInput = document.getElementById('co-location');
             const errEl = document.getElementById('co-location-error');
             const btnText = document.getElementById('gps-btn-text');
+            const wazeBtn = document.getElementById('waze-open-btn');
 
             errEl.classList.add('hidden');
 
             if (!navigator.geolocation) {
-                errEl.textContent = "مۆبایل یان براوزەرەکەت GPS پشتگیری ناکات؛ لینکی نەخشە بە دەست بنووسە.";
+                errEl.textContent = "مۆبایل یان براوزەرەکەت GPS پشتگیری ناکات.";
                 errEl.classList.remove('hidden');
                 return;
             }
@@ -1016,16 +1025,24 @@
                 (pos) => {
                     const lat = pos.coords.latitude.toFixed(6);
                     const lng = pos.coords.longitude.toFixed(6);
-                    locInput.value = `https://maps.google.com/?q=${lat},${lng}`;
-                    btnText.textContent = "وەرگیرا ✓";
-                    showToast("لۆکەیشنی GPS بە سەرکەوتوویی وەرگیرا!");
+                    currentWazeUrl = `https://waze.com/ul?ll=${lat},${lng}&navigate=yes`;
+                    currentGmapsUrl = `https://maps.google.com/?q=${lat},${lng}`;
+
+                    locInput.value = currentWazeUrl;
+                    wazeBtn.href = currentWazeUrl;
+                    wazeBtn.classList.remove('hidden');
+
+                    btnText.textContent = "Waze ئامادەیە ✓";
+                    showToast("لۆکەیشنی Waze بە شێوەی ئۆتۆماتیک دانرا!");
                 },
-                () => {
-                    btnText.textContent = "وەرگرتنی GPS";
-                    errEl.textContent = "ڕێگەپێدانی GPS ڕەتکرایەوە. تکایە لۆکەیشن یان لینکی نەخشە بە دەست بنووسە.";
+                (err) => {
+                    btnText.textContent = "لۆکەیشنی ئۆتۆماتیک";
+                    errEl.textContent = err.code === 1
+                        ? "مۆڵەتی لۆکەیشن (Location) ڕەتکرایەوە. لە Settingsـی براوزەر چالاکی بکە."
+                        : "نەتوانرا لۆکەیشن وەربگیرێت؛ دووبارە هەوڵ بدەرەوە یان لینکی Waze دابنێ.";
                     errEl.classList.remove('hidden');
                 },
-                { enableHighAccuracy: true, timeout: 10000 }
+                { enableHighAccuracy: true, timeout: 12000 }
             );
         }
 
@@ -1052,7 +1069,7 @@
             }
 
             if (!location || location.length < 4) {
-                errEl.textContent = "مەرجە لۆکەیشن (GPS یان لینکی نەخشە) دابنێیت پێش ناردنی داواکاری.";
+                errEl.textContent = "مەرجە لۆکەیشن (Waze / GPS) دابنێیت پێش ناردنی داواکاری.";
                 errEl.classList.remove('hidden');
                 document.getElementById('co-location').focus();
                 return null;
@@ -1067,7 +1084,8 @@
                 `👤 ناو: ${name}`,
                 `📞 مۆبایل: ${phone}`,
                 `📍 ناونیشان: ${address}`,
-                `📌 لۆکەیشن: ${location}`,
+                `🚗 Waze: ${currentWazeUrl || location}`,
+                currentGmapsUrl ? `🗺️ Google Maps: ${currentGmapsUrl}` : '',
                 `💳 شێوازی پارەدان: ${payment}`,
                 note ? `📝 تێبینی: ${note}` : '',
                 '🛒 بەرهەمەکان:',
